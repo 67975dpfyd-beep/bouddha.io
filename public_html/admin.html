@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow,noarchive,nosnippet" />
+    <meta name="theme-color" content="#08192a" />
+    <title>Administration Bouddha • Bouddha & Co</title>
+    <link rel="icon" type="image/png" href="assets/images/logo du site.png" />
+    <link rel="stylesheet" href="assets/css/style.css?v=20260813-discord-channels" />
+    <script defer src="assets/js/admin.js?v=20260813-manuscript-api-v1"></script>
+  </head>
+  <body class="admin-page-body">
+    <a class="skip-link" href="#main-content">Aller directement au contenu principal</a>
+    <div class="background-glow glow-one" aria-hidden="true"></div>
+    <div class="background-glow glow-two" aria-hidden="true"></div>
+
+    <header class="site-header admin-header">
+      <a class="brand brand-logo-only" href="index.html" aria-label="Retour à l’accueil">
+        <span class="brand-mark brand-mark-image">
+          <img src="assets/images/logo du site.png" alt="Bouddha &amp; Co" />
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigation admin">
+        <a href="index.html">Accueil</a>
+        <a href="admin.html" class="active">Dashboard</a>
+        <button id="admin-logout" type="button" class="button button-secondary">Déconnexion</button>
+      </nav>
+    </header>
+
+    <main id="main-content" class="admin-shell admin-dashboard-shell" tabindex="-1">
+      <section class="admin-card admin-overview reveal visible">
+        <p class="eyebrow">Espace Bouddha</p>
+        <h1>Tableau de bord</h1>
+
+        <div id="admin-auth-verified-badge" class="admin-auth-verified-badge" aria-live="polite" hidden>
+          <span class="admin-verified-icon">✓</span>
+          <span class="admin-verified-text">Validé !</span>
+        </div>
+
+        <div class="admin-stats">
+          <div>
+            <span>Soumissions</span>
+            <strong id="admin-total-submissions">0</strong>
+          </div>
+          <div>
+            <span>Validées</span>
+            <strong id="admin-approved-submissions">0</strong>
+          </div>
+          <div>
+            <span>En attente</span>
+            <strong id="admin-pending-submissions">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-card reveal visible">
+        <div class="admin-section-header">
+          <h2>Créations par auteur</h2>
+          <button id="admin-refresh" type="button" class="button button-secondary">Actualiser</button>
+        </div>
+
+        <div id="admin-submissions-list" class="admin-submissions-list" aria-live="polite"></div>
+      </section>
+
+      <section class="admin-card reveal visible">
+        <div class="admin-section-header">
+          <h2>Utilisateurs et droits</h2>
+        </div>
+        <div id="admin-user-access-panel" class="admin-user-access-panel" aria-live="polite"></div>
+      </section>
+
+      <section id="admin-stripe-settings" class="admin-card admin-stripe-card reveal visible" hidden>
+        <div class="admin-section-header">
+          <div>
+            <p class="eyebrow">Versements</p>
+            <h2>Stripe</h2>
+          </div>
+          <a class="button button-primary" href="https://dashboard.stripe.com/settings/payouts" target="_blank" rel="noopener noreferrer">Configurer dans Stripe</a>
+        </div>
+        <p>Les coordonnées du compte de réception sont configurées et conservées uniquement dans Stripe.</p>
+      </section>
+    </main>
+
+    <aside id="admin-comment-panel" class="admin-comment-panel" aria-labelledby="admin-comment-title" hidden>
+      <div class="admin-comment-panel-header">
+        <div>
+          <p class="eyebrow">Commentaire</p>
+          <h2 id="admin-comment-title">Création</h2>
+          <p id="admin-comment-target" class="admin-comment-target"></p>
+        </div>
+        <button id="admin-comment-close" class="dialog-close" type="button" aria-label="Fermer les commentaires">&times;</button>
+      </div>
+
+      <div id="admin-comment-history" class="admin-comment-history" aria-live="polite"></div>
+
+      <form id="admin-comment-form" class="admin-comment-form">
+        <label>
+          <span>Votre commentaire</span>
+          <textarea id="admin-comment-message" name="comment" rows="5" maxlength="1000" placeholder="Écrire un commentaire pour l’auteur..." required></textarea>
+        </label>
+        <button type="submit" class="button button-primary">Envoyer</button>
+      </form>
+    </aside>
+
+    <dialog id="admin-preview-dialog" class="admin-preview-dialog" aria-labelledby="admin-preview-title">
+      <div class="admin-preview-shell">
+        <div class="admin-preview-header">
+          <div>
+            <p class="eyebrow">Aperçu de la création</p>
+            <h2 id="admin-preview-title">Création</h2>
+            <p id="admin-preview-summary" class="admin-preview-summary"></p>
+          </div>
+          <button id="admin-preview-close" class="dialog-close" type="button" aria-label="Fermer l’aperçu">&times;</button>
+        </div>
+
+        <div class="admin-preview-stage">
+          <img id="admin-preview-image" src="" alt="" />
+        </div>
+
+        <div class="admin-preview-controls">
+          <button id="admin-preview-previous" type="button" class="button button-secondary">Précédent</button>
+          <span id="admin-preview-counter" class="admin-preview-counter">1 / 1</span>
+          <button id="admin-preview-next" type="button" class="button button-primary">Suivant</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

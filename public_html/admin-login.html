@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow,noarchive,nosnippet" />
+    <meta name="theme-color" content="#08192a" />
+    <title>Connexion Bouddha • Bouddha & Co</title>
+    <link rel="icon" type="image/png" href="assets/images/logo du site.png" />
+    <link rel="stylesheet" href="assets/css/style.css?v=20260813-discord-channels" />
+    <script defer src="assets/js/admin.js?v=20260813-manuscript-api-v1"></script>
+  </head>
+  <body class="admin-page-body">
+    <a class="skip-link" href="#main-content">Aller directement au contenu principal</a>
+    <div class="background-glow glow-one" aria-hidden="true"></div>
+    <div class="background-glow glow-two" aria-hidden="true"></div>
+
+    <header class="site-header admin-header">
+      <a class="brand" href="index.html" aria-label="Retour à l’accueil">
+        <span class="brand-mark">B&Co</span>
+        <span>Bouddha &amp; Co</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigation admin">
+        <a href="index.html">Accueil</a>
+        <a href="admin-login.html" class="active">Connexion Bouddha</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="admin-shell" tabindex="-1">
+      <section class="admin-card admin-login-card reveal visible">
+        <p class="eyebrow">Accès réservé</p>
+        <h1>Accès profil</h1>
+
+        <form id="admin-login-form" class="admin-form" autocomplete="on">
+          <label>
+            <span>E-mail ou nom</span>
+            <input type="text" name="email" autocomplete="username" placeholder="prenom@mail.com ou votre nom" required />
+          </label>
+
+          <label>
+            <span>Mot de passe</span>
+            <input type="password" name="password" autocomplete="current-password" placeholder="••••••••" required />
+          </label>
+
+          <button type="button" class="admin-forgot-password-link" data-open-reset="true">Mot de passe oublié ?</button>
+
+          <button type="submit" class="button button-primary">Se connecter</button>
+
+          <div class="admin-login-divider">
+            <span>ou</span>
+          </div>
+
+          <button type="button" id="apple-signin-button" class="button apple-signin-button">
+            <span class="apple-signin-icon"></span>
+            Continuer avec Apple
+          </button>
+
+          <p id="admin-login-error" class="admin-message admin-message-error" hidden></p>
+        </form>
+      </section>
+    </main>
+
+    <dialog id="password-reset-modal" class="story-submission-modal admin-auth-modal" aria-labelledby="password-reset-title">
+      <div class="story-submission-form admin-auth-panel password-reset-panel">
+        <div class="dialog-header">
+          <h3 id="password-reset-title">Récupération du mot de passe</h3>
+          <button id="close-password-reset" class="dialog-close" type="button" aria-label="Fermer la récupération de mot de passe">&times;</button>
+        </div>
+
+        <form id="password-reset-form" class="admin-auth-form" autocomplete="on">
+          <label>
+            <span>Adresse e-mail</span>
+            <input type="email" name="resetEmail" autocomplete="email" placeholder="prenom@mail.com" required />
+          </label>
+
+          <button type="submit" class="button button-primary">Envoyer le message de récupération</button>
+          <p id="password-reset-message" class="admin-message admin-message-success" hidden></p>
+        </form>
+
+        <div class="password-reset-actions">
+          <a id="password-reset-mailto" class="button button-secondary" href="#">Ouvrir mon e-mail</a>
+          <button type="button" id="copy-password-reset-code" class="button button-secondary">Copier le lien</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

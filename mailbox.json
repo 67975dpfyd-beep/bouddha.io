@@ -1,0 +1,26 @@
+[
+  {
+    "to": "bouddha692026@icloud.com",
+    "subject": "Réinitialisation de votre mot de passe",
+    "code": "778699",
+    "token": "1786596589254-_XimfE81_7Q",
+    "reset_url": "http://localhost:8001/reset-password.html?email=bouddha692026%40icloud.com&token=1786596589254-_XimfE81_7Q",
+    "created_at": "2026-08-13T04:49:49.254869Z"
+  },
+  {
+    "to": "bouddha692026@icloud.com",
+    "subject": "Réinitialisation de votre mot de passe",
+    "code": "318719",
+    "token": "1786597066731-bSTKyAyEosI",
+    "reset_url": "http://localhost:8001/reset-password.html?email=bouddha692026%40icloud.com&token=1786597066731-bSTKyAyEosI",
+    "created_at": "2026-08-13T04:57:46.733586Z"
+  },
+  {
+    "to": "bouddha692026@icloud.com",
+    "subject": "Réinitialisation de votre mot de passe",
+    "code": "555502",
+    "token": "1786599770027-vnOWHWh5tYE",
+    "reset_url": "http://localhost:8001/reset-password.html?email=bouddha692026%40icloud.com&token=1786599770027-vnOWHWh5tYE",
+    "created_at": "2026-08-13T05:42:50.030227Z"
+  }
+]

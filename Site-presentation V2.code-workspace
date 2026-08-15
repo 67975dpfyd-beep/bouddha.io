@@ -1,0 +1,19 @@
+{
+	"folders": [
+		{
+			"path": "../Site-presentation V2"
+		}
+	],
+	"settings": {
+		"github.copilot.enable": {
+			"*": true,
+			"plaintext": false,
+			"markdown": true,
+			"scminput": false
+		},
+		"liveServer.settings.root": "/public_html",
+		"chat.sessionSync.enabled": true,
+		"liveServer.settings.multiRootWorkspaceName": "Site Web Bouddha",
+		"liveServer.settings.port": 8003
+	}
+}

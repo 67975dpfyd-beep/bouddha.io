@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Découvrez Bouddha & Co : des aventures familiales entre nature, apprentissage et imagination, à vivre avec Bouddha, Edison et leur tribu." />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <meta name="author" content="Bouddha & Co" />
+    <meta name="theme-color" content="#08192a" />
+    <title>Bouddha & Co | Aventures familiales, nature et apprentissage</title>
+    <link rel="canonical" href="https://bouddhaandco.fr/" />
+    <link rel="alternate" hreflang="fr" href="https://bouddhaandco.fr/" />
+    <link rel="alternate" hreflang="x-default" href="https://bouddhaandco.fr/" />
+    <link rel="icon" type="image/png" href="assets/images/logo du site.png" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bouddha & Co" />
+    <meta property="og:title" content="Bouddha & Co | Aventures familiales, nature et apprentissage" />
+    <meta property="og:description" content="Des aventures familiales entre nature, apprentissage et imagination, à vivre avec Bouddha, Edison et leur tribu." />
+    <meta property="og:url" content="https://bouddhaandco.fr/" />
+    <meta property="og:image" content="https://bouddhaandco.fr/assets/images/logo%20du%20site.png" />
+    <meta property="og:image:alt" content="Logo Bouddha & Co" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bouddha & Co | Aventures familiales, nature et apprentissage" />
+    <meta name="twitter:description" content="Des aventures familiales entre nature, apprentissage et imagination, à vivre avec Bouddha, Edison et leur tribu." />
+    <meta name="twitter:image" content="https://bouddhaandco.fr/assets/images/logo%20du%20site.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://bouddhaandco.fr/#website",
+            "url": "https://bouddhaandco.fr/",
+            "name": "Bouddha & Co",
+            "inLanguage": "fr-FR",
+            "description": "Des aventures familiales entre nature, apprentissage et imagination."
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://bouddhaandco.fr/#organization",
+            "name": "Bouddha & Co",
+            "url": "https://bouddhaandco.fr/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://bouddhaandco.fr/assets/images/logo%20du%20site.png"
+            },
+            "sameAs": [
+              "https://discord.gg/FM5JgSfQ7x"
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css?v=20260815-perf-tune-v1" />
+    <script defer src="assets/js/app.js?v=20260815-perf-tune-v1"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Aller directement au contenu principal</a>
+    <div class="background-glow glow-one" aria-hidden="true"></div>
+    <div class="background-glow glow-two" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a href="#" class="header-brand-button" id="header-profile-trigger" aria-label="Accéder au compte">
+        <div class="header-brand-group">
+          <img
+            class="header-logo"
+            src="assets/images/logo du site.png"
+            alt="Bouddha & Co"
+            width="144"
+            height="144"
+            loading="eager"
+            decoding="async"
+          />
+          <span class="header-user-badge" data-user-badge hidden aria-label="Badge utilisateur personnalisé">
+            <span class="profile-badge-stage" data-user-badge-stage>
+              <span class="profile-badge-mark" data-user-badge-mark aria-hidden="true"></span>
+            </span>
+          </span>
+          <span class="header-user-meta" aria-live="polite">
+            <span class="header-user-name" hidden></span>
+            <span class="header-user-role" hidden></span>
+          </span>
+          <span id="header-comment-notice" class="header-comment-notice" aria-live="polite" hidden></span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+        <a href="#univers">L’univers</a>
+        <a href="#famille">La famille</a>
+        <a href="#chronique">Chronique</a>
+        <a href="#edison">Edison</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="header-dashboard-button" type="button" class="button button-secondary header-dashboard-button" hidden>
+          Tableau de bord
+        </button>
+        <button id="header-logout-button" type="button" class="button button-secondary header-logout-button is-visible">
+          Se connecter
+        </button>
+      </div>
+    </header>
+
+    <dialog id="admin-auth-modal" class="story-submission-modal admin-auth-modal" aria-labelledby="admin-auth-title">
+      <div class="story-submission-form admin-auth-panel">
+        <div class="dialog-header">
+          <h3 id="admin-auth-title">Accès profil &amp; administration</h3>
+          <button id="close-admin-auth" class="dialog-close" type="button" aria-label="Fermer la boîte de dialogue">&times;</button>
+        </div>
+
+        <div class="admin-auth-switch" aria-label="Choisir le mode de connexion">
+          <button type="button" class="admin-auth-tab is-active" data-auth-mode="login">Connexion</button>
+          <button type="button" class="admin-auth-tab" data-auth-mode="signup">Créer un compte</button>
+        </div>
+
+        <form id="admin-login-dialog-form" class="admin-auth-form" autocomplete="on">
+          <label>
+            <span>E-mail ou nom</span>
+            <input type="text" name="email" autocomplete="username" placeholder="prenom@mail.com ou votre nom" required />
+          </label>
+
+          <label>
+            <span>Mot de passe</span>
+            <input type="password" name="password" autocomplete="current-password" placeholder="••••••••" required />
+          </label>
+
+          <button type="button" class="admin-forgot-password-link" data-open-reset="true">Mot de passe oublié ?</button>
+
+          <button type="submit" class="button button-primary">Se connecter</button>
+
+          <div class="admin-login-divider">
+            <span>ou</span>
+          </div>
+
+          <button type="button" id="apple-signin-button" class="button apple-signin-button">
+            <span class="apple-signin-icon"></span>
+            Se connecter via Apple
+          </button>
+
+          <p id="admin-login-dialog-error" class="admin-message admin-message-error" hidden></p>
+        </form>
+
+        <form id="admin-signup-dialog-form" class="admin-auth-form" autocomplete="on" hidden>
+          <label>
+            <span>Nom</span>
+            <input
+              type="text"
+              name="username"
+              autocomplete="username"
+              placeholder="Nom qui vous correspond le mieux"
+              maxlength="40"
+              pattern="[A-Za-zÀ-ÖØ-öø-ÿ]+"
+              title="Le nom ne doit contenir que des lettres."
+              required
+            />
+          </label>
+
+          <label>
+            <span>Adresse e-mail</span>
+            <input type="email" name="email" autocomplete="email" placeholder="prenom@mail.com" required />
+          </label>
+
+          <label>
+            <span>Mot de passe</span>
+            <input type="password" name="password" autocomplete="new-password" placeholder="••••••••" required />
+          </label>
+
+          <label>
+            <span>Confirmer le mot de passe</span>
+            <input type="password" name="confirmPassword" autocomplete="new-password" placeholder="••••••••" required />
+          </label>
+
+          <button type="submit" class="button button-primary">Créer mon compte</button>
+
+          <div class="admin-login-divider">
+            <span>ou</span>
+          </div>
+
+          <button type="button" id="apple-signup-button" class="button apple-signin-button">
+            <span class="apple-signin-icon"></span>
+            Continuer avec Apple
+          </button>
+
+          <p id="admin-signup-dialog-error" class="admin-message admin-message-error" hidden></p>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog id="password-reset-modal" class="story-submission-modal admin-auth-modal" aria-labelledby="password-reset-title">
+      <div class="story-submission-form admin-auth-panel password-reset-panel">
+        <div class="dialog-header">
+          <h3 id="password-reset-title">Récupération du mot de passe</h3>
+          <button id="close-password-reset" class="dialog-close" type="button" aria-label="Fermer la récupération de mot de passe">&times;</button>
+        </div>
+
+        <form id="password-reset-form" class="admin-auth-form" autocomplete="on">
+          <label>
+            <span>Adresse e-mail</span>
+            <input type="email" name="resetEmail" autocomplete="email" placeholder="prenom@mail.com" required />
+          </label>
+
+          <button type="submit" class="button button-primary">Envoyer le message de récupération</button>
+          <p id="password-reset-message" class="admin-message admin-message-success" hidden></p>
+        </form>
+
+        <div class="password-reset-actions">
+          <a id="password-reset-mailto" class="button button-secondary" href="#">Ouvrir mon e-mail</a>
+          <button type="button" id="copy-password-reset-code" class="button button-secondary">Copier le lien</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="user-profile-modal" class="story-submission-modal user-profile-modal" aria-labelledby="user-profile-title">
+      <div class="story-submission-form user-profile-panel">
+        <div class="dialog-header">
+          <div class="user-profile-title-group">
+            <h3 id="user-profile-title">Badge</h3>
+          </div>
+          <button id="close-user-profile" class="dialog-close" type="button" aria-label="Fermer le profil">&times;</button>
+        </div>
+
+        <div class="user-profile-content">
+          <form id="user-profile-form" class="user-profile-form">
+            <div class="user-profile-identity-card">
+              <div class="user-profile-top">
+                <button id="open-user-badge-settings" class="user-profile-badge user-profile-badge-trigger" type="button" data-user-badge hidden aria-label="Ouvrir les réglages du profil" aria-controls="user-badge-settings" aria-expanded="false">
+                  <span class="profile-badge-stage" data-user-badge-stage>
+                    <span class="profile-badge-mark" data-user-badge-mark aria-hidden="true"></span>
+                  </span>
+                </button>
+                <div class="user-profile-meta">
+                  <p id="user-profile-role" class="user-profile-role">Bouddha</p>
+                  <h4 id="user-profile-name-preview">Nom utilisateur</h4>
+                  <p id="user-profile-email-preview">prenom@mail.com</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="user-profile-form-grid">
+              <label>
+                <span>Nom</span>
+                <input type="text" name="username" id="user-profile-name-input" autocomplete="nickname" placeholder="Votre nom" maxlength="40" />
+              </label>
+
+              <label>
+                <span>Adresse e-mail</span>
+                <input type="email" name="email" id="user-profile-email-input" autocomplete="email" placeholder="prenom@mail.com" />
+              </label>
+            </div>
+
+            <div class="user-profile-actions">
+              <button type="submit" class="button button-primary">Enregistrer</button>
+            </div>
+          </form>
+
+          <div class="user-profile-creations">
+            <h5>Mes créations</h5>
+            <ul id="user-profile-creations-list" class="user-profile-creations-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <aside id="user-badge-settings" class="user-badge-settings-panel" aria-labelledby="user-badge-settings-title" hidden>
+        <div class="user-badge-settings-header">
+          <div>
+            <p class="eyebrow">Réglages</p>
+            <h3 id="user-badge-settings-title">Personnaliser le profil</h3>
+          </div>
+          <button id="close-user-badge-settings" class="user-badge-panel-close" type="button" aria-label="Fermer les réglages du profil">&times;</button>
+        </div>
+
+        <div class="user-badge-preview" data-user-badge-preview aria-live="polite">
+          <div class="user-badge-preview-stage">
+            <span class="user-badge-preview-mark" data-user-badge-preview-mark aria-hidden="true"></span>
+            <label class="user-badge-preview-add" title="Ajouter une photo personnelle">
+              <input id="user-badge-image-input" name="badgeImage" type="file" accept="image/*" aria-label="Ajouter une photo personnelle" />
+              <span aria-hidden="true">+</span>
+            </label>
+          </div>
+          <div class="user-badge-preview-copy">
+            <strong data-user-badge-preview-name>Utilisateur</strong>
+          </div>
+        </div>
+
+        <div class="user-badge-category-tabs" role="tablist" aria-label="Catégories de personnalisation">
+          <button id="badge-profile-tab" class="user-badge-category-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="badge-profile-panel" data-badge-category-tab="profile">Profil</button>
+          <button id="badge-avatar-tab" class="user-badge-category-tab" type="button" role="tab" aria-selected="false" aria-controls="badge-avatar-panel" data-badge-category-tab="avatar">Avatar</button>
+          <button id="badge-background-tab" class="user-badge-category-tab" type="button" role="tab" aria-selected="false" aria-controls="badge-background-panel" data-badge-category-tab="background">Fond</button>
+          <button id="badge-border-tab" class="user-badge-category-tab" type="button" role="tab" aria-selected="false" aria-controls="badge-border-panel" data-badge-category-tab="border">Contour</button>
+          <button id="badge-effects-tab" class="user-badge-category-tab" type="button" role="tab" aria-selected="false" aria-controls="badge-effects-panel" data-badge-category-tab="effects">Effets</button>
+        </div>
+
+        <form id="user-badge-form" class="user-badge-form">
+          <section id="badge-profile-panel" class="user-badge-category" role="tabpanel" aria-labelledby="badge-profile-tab" data-badge-category-panel="profile">
+            <div class="user-badge-category-heading">
+              <span class="user-badge-category-index">01</span>
+              <h4>Profil</h4>
+            </div>
+
+            <fieldset class="user-badge-neon-palette">
+              <legend>Couleur d’accent</legend>
+              <div class="user-badge-neon-swatches" role="radiogroup" aria-label="Couleur d’accent du profil">
+                <label title="Vert néon"><input type="radio" name="badgeProfileColor" value="#9dff5f" checked /><span style="--neon-swatch: #9dff5f;"></span></label>
+                <label title="Cyan néon"><input type="radio" name="badgeProfileColor" value="#46f3ff" /><span style="--neon-swatch: #46f3ff;"></span></label>
+                <label title="Rose néon"><input type="radio" name="badgeProfileColor" value="#ff4fd8" /><span style="--neon-swatch: #ff4fd8;"></span></label>
+                <label title="Orange néon"><input type="radio" name="badgeProfileColor" value="#ff7a5c" /><span style="--neon-swatch: #ff7a5c;"></span></label>
+                <label title="Or néon"><input type="radio" name="badgeProfileColor" value="#ffe45e" /><span style="--neon-swatch: #ffe45e;"></span></label>
+                <label title="Violet néon"><input type="radio" name="badgeProfileColor" value="#9d7cff" /><span style="--neon-swatch: #9d7cff;"></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="user-badge-neon-palette">
+              <legend>Couleur du texte</legend>
+              <div class="user-badge-neon-swatches" role="radiogroup" aria-label="Couleur du texte du profil">
+                <label title="Blanc"><input type="radio" name="badgeProfileTextColor" value="#f3f8ff" checked /><span style="--neon-swatch: #f3f8ff;"></span></label>
+                <label title="Vert néon"><input type="radio" name="badgeProfileTextColor" value="#9dff5f" /><span style="--neon-swatch: #9dff5f;"></span></label>
+                <label title="Cyan néon"><input type="radio" name="badgeProfileTextColor" value="#46f3ff" /><span style="--neon-swatch: #46f3ff;"></span></label>
+                <label title="Rose néon"><input type="radio" name="badgeProfileTextColor" value="#ff4fd8" /><span style="--neon-swatch: #ff4fd8;"></span></label>
+                <label title="Orange néon"><input type="radio" name="badgeProfileTextColor" value="#ff7a5c" /><span style="--neon-swatch: #ff7a5c;"></span></label>
+                <label title="Or néon"><input type="radio" name="badgeProfileTextColor" value="#ffe45e" /><span style="--neon-swatch: #ffe45e;"></span></label>
+              </div>
+            </fieldset>
+
+            <label class="user-badge-range-field">
+              <span>Taille du titre <output id="profile-text-size-output" for="profile-text-size-input">24 px</output></span>
+              <input id="profile-text-size-input" name="badgeProfileTextSize" type="range" min="18" max="34" step="1" value="24" />
+            </label>
+
+            <fieldset class="user-badge-shape-fieldset">
+              <legend>Calligraphie</legend>
+              <div class="user-badge-segmented-control" role="radiogroup" aria-label="Calligraphie du profil">
+                <label><input type="radio" name="badgeProfileFont" value="modern" checked /><span>Moderne</span></label>
+                <label><input type="radio" name="badgeProfileFont" value="editorial" /><span>Éditoriale</span></label>
+                <label><input type="radio" name="badgeProfileFont" value="handwritten" /><span>Manuscrite</span></label>
+              </div>
+            </fieldset>
+
+            <label class="user-badge-field">
+              <span>Nom</span>
+              <input id="profile-settings-name-input" data-profile-setting="username" type="text" maxlength="40" autocomplete="name" />
+            </label>
+
+            <label class="user-badge-field">
+              <span>Adresse e-mail</span>
+              <input id="profile-settings-email-input" data-profile-setting="email" type="email" autocomplete="email" />
+            </label>
+
+            <section class="user-profile-style-group" aria-labelledby="profile-button-style-title">
+              <h5 id="profile-button-style-title">Boutons du profil</h5>
+
+              <fieldset class="user-badge-neon-palette">
+                <legend>Couleur de fond</legend>
+                <div class="user-badge-neon-swatches" role="radiogroup" aria-label="Couleur de fond des boutons">
+                  <label title="Nuit"><input type="radio" name="badgeProfileButtonBackground" value="#061019" /><span style="--neon-swatch: #061019;"></span></label>
+                  <label title="Vert néon"><input type="radio" name="badgeProfileButtonBackground" value="#39ff88" checked /><span style="--neon-swatch: #39ff88;"></span></label>
+                  <label title="Cyan néon"><input type="radio" name="badgeProfileButtonBackground" value="#46f3ff" /><span style="--neon-swatch: #46f3ff;"></span></label>
+                  <label title="Rose néon"><input type="radio" name="badgeProfileButtonBackground" value="#ff4fd8" /><span style="--neon-swatch: #ff4fd8;"></span></label>
+                  <label title="Orange néon"><input type="radio" name="badgeProfileButtonBackground" value="#ff7a5c" /><span style="--neon-swatch: #ff7a5c;"></span></label>
+                  <label title="Violet néon"><input type="radio" name="badgeProfileButtonBackground" value="#9d7cff" /><span style="--neon-swatch: #9d7cff;"></span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="user-badge-neon-palette">
+                <legend>Couleur du texte</legend>
+                <div class="user-badge-neon-swatches" role="radiogroup" aria-label="Couleur du texte des boutons">
+                  <label title="Nuit"><input type="radio" name="badgeProfileButtonText" value="#061019" checked /><span style="--neon-swatch: #061019;"></span></label>
+                  <label title="Blanc"><input type="radio" name="badgeProfileButtonText" value="#f3f8ff" /><span style="--neon-swatch: #f3f8ff;"></span></label>
+                  <label title="Vert néon"><input type="radio" name="badgeProfileButtonText" value="#9dff5f" /><span style="--neon-swatch: #9dff5f;"></span></label>
+                  <label title="Cyan néon"><input type="radio" name="badgeProfileButtonText" value="#46f3ff" /><span style="--neon-swatch: #46f3ff;"></span></label>
+                  <label title="Rose néon"><input type="radio" name="badgeProfileButtonText" value="#ff4fd8" /><span style="--neon-swatch: #ff4fd8;"></span></label>
+                  <label title="Or néon"><input type="radio" name="badgeProfileButtonText" value="#ffe45e" /><span style="--neon-swatch: #ffe45e;"></span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="user-badge-neon-palette">
+                <legend>Couleur du contour</legend>
+                <div class="user-badge-neon-swatches" role="radiogroup" aria-label="Couleur du contour des boutons">
+                  <label title="Vert néon"><input type="radio" name="badgeProfileButtonBorder" value="#9dff5f" checked /><span style="--neon-swatch: #9dff5f;"></span></label>
+                  <label title="Cyan néon"><input type="radio" name="badgeProfileButtonBorder" value="#46f3ff" /><span style="--neon-swatch: #46f3ff;"></span></label>
+                  <label title="Rose néon"><input type="radio" name="badgeProfileButtonBorder" value="#ff4fd8" /><span style="--neon-swatch: #ff4fd8;"></span></label>
+                  <label title="Orange néon"><input type="radio" name="badgeProfileButtonBorder" value="#ff7a5c" /><span style="--neon-swatch: #ff7a5c;"></span></label>
+                  <label title="Or néon"><input type="radio" name="badgeProfileButtonBorder" value="#ffe45e" /><span style="--neon-swatch: #ffe45e;"></span></label>
+                  <label title="Violet néon"><input type="radio" name="badgeProfileButtonBorder" value="#9d7cff" /><span style="--neon-swatch: #9d7cff;"></span></label>
+                </div>
+              </fieldset>
+
+              <label class="user-badge-range-field">
+                <span>Épaisseur du contour <output id="profile-button-border-width-output" for="profile-button-border-width-input">1 px</output></span>
+                <input id="profile-button-border-width-input" name="badgeProfileButtonBorderWidth" type="range" min="0" max="4" step="1" value="1" />
+              </label>
+            </section>
+
+            <div class="user-badge-actions user-profile-settings-actions">
+              <button id="save-profile-settings" type="button" class="button button-primary">Enregistrer le profil</button>
+            </div>
+          </section>
+
+          <section id="badge-avatar-panel" class="user-badge-category" role="tabpanel" aria-labelledby="badge-avatar-tab" data-badge-category-panel="avatar" hidden>
+            <div class="user-badge-category-heading">
+              <span class="user-badge-category-index">02</span>
+              <h4>Avatar</h4>
+            </div>
+
+            <fieldset class="user-badge-neon-palette">
+              <legend>Couleur de l’avatar</legend>
+              <div class="user-badge-neon-swatches" role="radiogroup" aria-label="Couleur de l’avatar">
+                <label title="Vert néon"><input type="radio" name="badgeAvatarColor" value="#9dff5f" checked /><span style="--neon-swatch: #9dff5f;"></span></label>
+                <label title="Cyan néon"><input type="radio" name="badgeAvatarColor" value="#46f3ff" /><span style="--neon-swatch: #46f3ff;"></span></label>
+                <label title="Rose néon"><input type="radio" name="badgeAvatarColor" value="#ff4fd8" /><span style="--neon-swatch: #ff4fd8;"></span></label>
+                <label title="Orange néon"><input type="radio" name="badgeAvatarColor" value="#ff7a5c" /><span style="--neon-swatch: #ff7a5c;"></span></label>
+                <label title="Or néon"><input type="radio" name="badgeAvatarColor" value="#ffe45e" /><span style="--neon-swatch: #ffe45e;"></span></label>
+                <label title="Violet néon"><input type="radio" name="badgeAvatarColor" value="#9d7cff" /><span style="--neon-swatch: #9d7cff;"></span></label>
+              </div>
+            </fieldset>
+
+            <div class="user-badge-image-field">
+              <span>Photo personnelle</span>
+              <label class="user-badge-image-selector" for="user-badge-image-input">
+                <span class="user-badge-image-selector-label">Photos / Appareil</span>
+              </label>
+            </div>
+            <button id="remove-user-badge-image" class="user-badge-image-remove" type="button" hidden>Utiliser mes initiales</button>
+
+            <fieldset class="user-badge-shape-fieldset">
+              <legend>Forme de l’avatar</legend>
+              <div class="user-badge-segmented-control" role="radiogroup" aria-label="Forme de l’avatar">
+                <label><input type="radio" name="badgeShape" value="round" checked /><span>Rond</span></label>
+                <label><input type="radio" name="badgeShape" value="soft" /><span>Arrondi</span></label>
+                <label><input type="radio" name="badgeShape" value="square" /><span>Carré</span></label>
+              </div>
+            </fieldset>
+
+            <div id="avatar-round-crop-controls" class="user-badge-crop-controls" hidden>
+              <span>Position du rond</span>
+              <label class="user-badge-range-field">
+                <span>Zoom de l’image <output id="user-badge-image-scale-output" for="user-badge-image-scale-input">100%</output></span>
+                <input id="user-badge-image-scale-input" name="badgeImageScale" type="range" min="75" max="160" step="1" value="100" />
+              </label>
+
+              <label class="user-badge-range-field">
+                <span>Position horizontale <output id="user-badge-image-position-x-output" for="user-badge-image-position-x-input">50%</output></span>
+                <input id="user-badge-image-position-x-input" name="badgeImagePositionX" type="range" min="0" max="100" step="1" value="50" />
+              </label>
+
+              <label class="user-badge-range-field">
+                <span>Position verticale <output id="user-badge-image-position-output" for="user-badge-image-position-input">50%</output></span>
+                <input id="user-badge-image-position-input" name="badgeImagePosition" type="range" min="0" max="100" step="1" value="50" />
+              </label>
+            </div>
+          </section>
+
+          <section id="badge-background-panel" class="user-badge-category" role="tabpanel" aria-labelledby="badge-background-tab" data-badge-category-panel="background" hidden>
+            <div class="user-badge-category-heading">
+              <span class="user-badge-category-index">03</span>
+              <h4>Fond</h4>
+            </div>
+
+            <fieldset class="user-badge-neon-palette">
+              <legend>Couleur de fond</legend>
+              <div class="user-badge-neon-swatches" role="radiogroup" aria-label="Couleur de fond">
+                <label title="Vert néon"><input type="radio" name="badgeBackground" value="#39ff88" checked /><span style="--neon-swatch: #39ff88;"></span></label>
+                <label title="Cyan néon"><input type="radio" name="badgeBackground" value="#28e8ff" /><span style="--neon-swatch: #28e8ff;"></span></label>
+                <label title="Rose néon"><input type="radio" name="badgeBackground" value="#ff4fd8" /><span style="--neon-swatch: #ff4fd8;"></span></label>
+                <label title="Orange néon"><input type="radio" name="badgeBackground" value="#ff7a5c" /><span style="--neon-swatch: #ff7a5c;"></span></label>
+                <label title="Or néon"><input type="radio" name="badgeBackground" value="#ffe45e" /><span style="--neon-swatch: #ffe45e;"></span></label>
+                <label title="Violet néon"><input type="radio" name="badgeBackground" value="#9d7cff" /><span style="--neon-swatch: #9d7cff;"></span></label>
+              </div>
+            </fieldset>
+
+            <label class="user-badge-image-field">
+              <span>Image de fond</span>
+              <span class="user-badge-image-selector">
+                <input id="user-badge-background-image-input" name="badgeBackgroundImage" type="file" accept="image/*" />
+                <span class="user-badge-image-selector-label">Fichiers / Photos</span>
+              </span>
+            </label>
+            <button id="remove-user-badge-background-image" class="user-badge-image-remove" type="button" hidden>Retirer l’image de fond</button>
+          </section>
+
+          <section id="badge-border-panel" class="user-badge-category" role="tabpanel" aria-labelledby="badge-border-tab" data-badge-category-panel="border" hidden>
+            <div class="user-badge-category-heading">
+              <span class="user-badge-category-index">04</span>
+              <h4>Contour</h4>
+            </div>
+
+            <fieldset class="user-badge-neon-palette">
+              <legend>Couleur du contour</legend>
+              <div class="user-badge-neon-swatches" role="radiogroup" aria-label="Couleur du contour">
+                <label title="Vert néon"><input type="radio" name="badgeBorder" value="#9dff5f" checked /><span style="--neon-swatch: #9dff5f;"></span></label>
+                <label title="Cyan néon"><input type="radio" name="badgeBorder" value="#46f3ff" /><span style="--neon-swatch: #46f3ff;"></span></label>
+                <label title="Rose néon"><input type="radio" name="badgeBorder" value="#ff4fd8" /><span style="--neon-swatch: #ff4fd8;"></span></label>
+                <label title="Orange néon"><input type="radio" name="badgeBorder" value="#ff7a5c" /><span style="--neon-swatch: #ff7a5c;"></span></label>
+                <label title="Or néon"><input type="radio" name="badgeBorder" value="#ffe45e" /><span style="--neon-swatch: #ffe45e;"></span></label>
+                <label title="Violet néon"><input type="radio" name="badgeBorder" value="#9d7cff" /><span style="--neon-swatch: #9d7cff;"></span></label>
+              </div>
+            </fieldset>
+
+            <label class="user-badge-range-field">
+              <span>Épaisseur du contour <output id="user-badge-border-output" for="user-badge-border-width-input">2 px</output></span>
+              <input id="user-badge-border-width-input" name="badgeBorderWidth" type="range" min="1" max="6" step="1" value="2" />
+            </label>
+          </section>
+
+          <section id="badge-effects-panel" class="user-badge-category" role="tabpanel" aria-labelledby="badge-effects-tab" data-badge-category-panel="effects" hidden>
+            <div class="user-badge-category-heading">
+              <span class="user-badge-category-index">05</span>
+              <h4>Effets</h4>
+            </div>
+
+            <fieldset class="user-badge-neon-palette">
+              <legend>Couleur du halo</legend>
+              <div class="user-badge-neon-swatches" role="radiogroup" aria-label="Couleur du halo">
+                <label title="Vert néon"><input type="radio" name="badgeGlow" value="#9dff5f" checked /><span style="--neon-swatch: #9dff5f;"></span></label>
+                <label title="Cyan néon"><input type="radio" name="badgeGlow" value="#46f3ff" /><span style="--neon-swatch: #46f3ff;"></span></label>
+                <label title="Rose néon"><input type="radio" name="badgeGlow" value="#ff4fd8" /><span style="--neon-swatch: #ff4fd8;"></span></label>
+                <label title="Orange néon"><input type="radio" name="badgeGlow" value="#ff7a5c" /><span style="--neon-swatch: #ff7a5c;"></span></label>
+                <label title="Or néon"><input type="radio" name="badgeGlow" value="#ffe45e" /><span style="--neon-swatch: #ffe45e;"></span></label>
+                <label title="Violet néon"><input type="radio" name="badgeGlow" value="#9d7cff" /><span style="--neon-swatch: #9d7cff;"></span></label>
+              </div>
+            </fieldset>
+
+            <label class="user-badge-range-field">
+              <span>Intensité du halo <output id="user-badge-glow-output" for="user-badge-glow-strength-input">55%</output></span>
+              <input id="user-badge-glow-strength-input" name="badgeGlowStrength" type="range" min="0" max="100" step="1" value="55" />
+            </label>
+
+            <label class="user-badge-pulse-toggle">
+              <input id="user-badge-pulse-input" name="badgePulse" type="checkbox" />
+              <span class="user-badge-pulse-switch" aria-hidden="true"></span>
+              <span>Halo animé</span>
+            </label>
+          </section>
+
+          <div class="user-badge-actions">
+            <button id="reset-user-badge" type="button" class="button button-secondary">Réinitialiser</button>
+            <button type="submit" class="button button-primary">Enregistrer les réglages</button>
+          </div>
+        </form>
+      </aside>
+
+      <p id="profile-save-toast" class="profile-save-toast" role="status" aria-live="polite" hidden></p>
+    </dialog>
+
+    <main id="main-content" tabindex="-1">
+      <section class="hero section">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Bouddha.io • Histoires familiales • Nature • IA</p>
+          <h1>Une tribu, une île,<br /><span>des aventures qui rassemblent.</span></h1>
+          <p class="hero-text">
+            Bouddha, Laura, Nina et Oscar vivent des aventures douces sur une île tropicale où chaque sentier,
+            chaque plante et chaque rencontre devient une histoire à transmettre.
+            Edison les accompagne pour relier imagination, curiosité et apprentissage.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#chronique">Voir les aventures</a>
+            <a class="button button-secondary" href="#famille">Rencontrer la famille</a>
+            <a class="button button-discord" href="https://discord.gg/FM5JgSfQ7x" target="_blank" rel="noreferrer" aria-label="Rejoindre le serveur Discord Bouddha & Co">
+              <span class="discord-brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M20.34 4.42A17.94 17.94 0 0 0 15.8 3l-.35.72c1.37.34 2.62.94 3.8 1.72a13.8 13.8 0 0 0-11.65 0c1.18-.78 2.43-1.38 3.8-1.72L8.2 3A17.94 17.94 0 0 0 3.66 4.42C1.64 8.55 1.15 12.46 1.5 16.3a14.7 14.7 0 0 0 4.48 2.28c.36-.5.68-.99.97-1.49a9.9 9.9 0 0 1-1.6-1.05c.13-.09.25-.19.37-.3A12.3 12.3 0 0 0 12 18.8a12.3 12.3 0 0 0 6.28-2.26c.12.11.24.21.37.3-.51.42-1.04.8-1.6 1.05.29.5.61.99.97 1.49a14.7 14.7 0 0 0 4.48-2.28c.35-3.84-.14-7.75-2.16-11.88ZM9.37 14.42c-.83 0-1.52-.76-1.52-1.69s.67-1.69 1.52-1.69c.86 0 1.55.76 1.52 1.69 0 .93-.66 1.69-1.52 1.69Zm5.26 0c-.83 0-1.52-.76-1.52-1.69s.67-1.69 1.52-1.69c.86 0 1.55.76 1.52 1.69 0 .93-.66 1.69-1.52 1.69Z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span>Rejoignez le Discord</span>
+            </a>
+          </div>
+          <div class="hero-stats" aria-label="Informations clés">
+            <div><strong>4</strong><span>compagnons</span></div>
+            <div><strong>1</strong><span>île</span></div>
+            <div><strong>∞</strong><span>histoires</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="visual-card">
+            <div class="visual-orb">
+              <div class="magic-orbit"></div>
+              <span class="magic-spark one"></span>
+              <span class="magic-spark two"></span>
+              <span class="magic-spark three"></span>
+            <img
+              class="visual-orb-image"
+              src="assets/Personnages/Edison.png"
+              alt="Représentation d'Edison"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+            />
+            </div>
+            <div class="visual-bubble bubble-a">🌿 Nature</div>
+            <div class="visual-bubble bubble-b">🤖 Edison</div>
+            <div class="visual-bubble bubble-c">📖 Histoires</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="univers" class="section">
+        <div class="section-heading reveal">
+          <p class="eyebrow">L’univers</p>
+          <h2>Un monde pensé pour apprendre en famille, sans perdre la magie.</h2>
+        </div>
+
+        <div class="cards-grid three-up universe-cards-grid">
+          <article class="info-card reveal">
+            <img class="card-image card-image-compact" src="assets/images/landscape explorer.png" alt="Illustration de l'exploration de la nature" loading="lazy" decoding="async" />
+            <h3>Explorer</h3>
+            <p>Observer la flore, la faune et les mystères d’une nature riche, colorée et pleine de surprises.</p>
+          </article>
+          <article class="info-card reveal">
+            <img class="card-image card-image-compact" src="assets/images/Cerveau.png" alt="Illustration d'Edison qui aide à comprendre" loading="lazy" decoding="async" />
+            <h3>Comprendre</h3>
+            <p>Edison transforme les questions en réponses claires, simples et adaptées aux enfants.</p>
+          </article>
+          <article class="info-card reveal">
+            <img class="card-image card-image-compact" src="assets/images/La famille s'amuse.png" alt="Illustration de la famille en partage" loading="lazy" decoding="async" />
+            <h3>Partager</h3>
+            <p>Des moments doux, drôles et sincères entre Bouddha, Laura, Nina et Oscar.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="famille" class="section">
+        <div class="section-heading reveal">
+          <p class="eyebrow">La famille</p>
+          <h2>Des personnages attachants, chacun avec sa lumière.</h2>
+        </div>
+
+        <div class="cards-grid four-up family-cards-grid">
+          <article class="person-card reveal" data-character="bouddha">
+            <img class="card-image" src="assets/Personnages/Bouddha.png" alt="Portrait de Bouddha" loading="lazy" decoding="async" />
+            <div class="avatar">B</div>
+            <h3>Bouddha</h3>
+            <p>Capitaine de l'aventure, curieux et toujours prêt à transformer une idée en découverte.</p>
+          </article>
+          <article class="person-card reveal" data-character="laura">
+            <img class="card-image" src="assets/Personnages/Laura.png" alt="Portrait de Laura" loading="lazy" decoding="async" />
+            <div class="avatar">L</div>
+            <h3>Laura</h3>
+            <p>Regard sensible et observateur, elle voit la poésie dans les détails du quotidien.</p>
+          </article>
+          <article class="person-card reveal" data-character="nina">
+            <img class="card-image" src="assets/Personnages/Nina.png" alt="Portrait de Nina" loading="lazy" decoding="async" />
+            <div class="avatar">N</div>
+            <h3>Nina</h3>
+            <p>Ses questions simples ouvrent les plus grandes conversations.</p>
+          </article>
+          <article class="person-card reveal" data-character="oscar">
+            <img class="card-image" src="assets/Personnages/Oscar.png" alt="Portrait d’Oscar" loading="lazy" decoding="async" />
+            <div class="avatar">O</div>
+            <h3>Oscar</h3>
+            <p>Compagnon fidèle et malicieux, il détecte l'aventure avant tout le monde.</p>
+          </article>
+          <article class="person-card reveal" data-character="edison">
+            <img class="card-image" src="assets/Personnages/Edison.png" alt="Portrait d'Edison" loading="lazy" decoding="async" />
+            <div class="avatar">E</div>
+            <h3>Edison</h3>
+            <p>Guide discret de la tribu, il relie imagination et apprentissage avec bienveillance.</p>
+          </article>
+          <article class="person-card reveal" data-character="zakari">
+            <img class="card-image" src="assets/Personnages/Zakari.png" alt="Portrait de Zakari" loading="lazy" decoding="async" />
+            <div class="avatar">Z</div>
+            <h3>Zakari</h3>
+            <p>Explorateur intuitif, il transforme chaque surprise en piste d'enquete.</p>
+          </article>
+          <article class="person-card reveal" data-character="nora">
+            <img class="card-image" src="assets/Personnages/Nora.png" alt="Portrait de Nora" loading="lazy" decoding="async" />
+            <div class="avatar">N</div>
+            <h3>Nora</h3>
+            <p>Esprit vif et creatif, elle apporte de la couleur a chaque expedition.</p>
+          </article>
+          <article class="person-card reveal" data-character="journaliste">
+            <img class="card-image" src="assets/Personnages/Le journaliste.png" alt="Portrait du journaliste" loading="lazy" decoding="async" />
+            <div class="avatar">J</div>
+            <h3>Le journaliste</h3>
+            <p>Temoin des aventures, il capture les moments forts pour les partager.</p>
+          </article>
+          <article class="person-card reveal" data-character="macron">
+            <img class="card-image" src="assets/Personnages/Macron surpris.png" alt="Portrait de Macron surpris" loading="lazy" decoding="async" />
+            <div class="avatar">M</div>
+            <h3>Macron surpris</h3>
+            <p>Invite inattendu, il apporte une note de decalage et d'humour dans le recit.</p>
+          </article>
+          <article class="person-card reveal" data-character="samba">
+            <img class="card-image" src="assets/Personnages/Samba.png" alt="Portrait de Samba" loading="lazy" decoding="async" />
+            <div class="avatar">S</div>
+            <h3>Samba</h3>
+            <p>Energie solaire de la bande, toujours pret a lancer une nouvelle mission.</p>
+          </article>
+          <article class="person-card reveal" data-character="strateges">
+            <img class="card-image" src="assets/Personnages/Les stratèges.png" alt="Portrait des stratèges" loading="lazy" decoding="async" />
+            <div class="avatar">S</div>
+            <h3>Les stratèges</h3>
+            <p>Leur force: observer, anticiper et guider la tribu vers les meilleures decisions.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="chronique" class="section timeline-section">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Chronique</p>
+          <h2>Nos aventures</h2>
+        </div>
+
+        <div id="chronicle-track" class="timeline-track reveal" aria-label="Chronologie de la tribu" data-max-aventures="7"></div>
+      </section>
+
+      <dialog id="story-submission-modal" class="story-submission-modal" aria-labelledby="story-submission-title">
+        <form id="story-submission-form" class="story-submission-form" method="dialog" novalidate>
+          <div class="dialog-header">
+            <h3 id="story-submission-title">Ajouter une histoire</h3>
+            <button id="close-story-submission" class="dialog-close" type="button" aria-label="Fermer la boîte de dialogue">&times;</button>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              <span>Nom</span>
+              <input type="text" name="author" id="story-author-field" autocomplete="nickname" placeholder="Votre nom" readonly />
+            </label>
+          </div>
+
+          <fieldset class="story-author-role-fieldset">
+            <legend>Vous publiez en tant que</legend>
+            <div class="story-author-role-options">
+              <label class="story-author-role-option">
+                <input type="radio" name="authorRole" value="auteur" required />
+                <span class="story-author-role-orb">
+                  <span class="story-author-role-mark" aria-hidden="true">A</span>
+                  <strong>Auteur</strong>
+                </span>
+              </label>
+              <label class="story-author-role-option">
+                <input type="radio" name="authorRole" value="autrice" />
+                <span class="story-author-role-orb">
+                  <span class="story-author-role-mark" aria-hidden="true">A</span>
+                  <strong>Autrice</strong>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="story-badge-settings-action">
+            <button id="story-badge-settings-trigger" class="story-badge-settings-button" type="button" aria-label="Modifies ton badge">
+              <span class="story-badge-settings-icon" aria-hidden="true">&#9881;</span>
+              <span>Modifies ton badge</span>
+            </button>
+          </div>
+
+          <label>
+            <span>Titre de l’histoire</span>
+            <input type="text" name="title" placeholder="Titre de votre histoire" />
+          </label>
+
+          <label>
+            <span>Résumé / pitch</span>
+            <textarea name="summary" rows="5" placeholder="Décrivez votre histoire, vos personnages et son univers..."></textarea>
+          </label>
+
+          <label>
+            <span>Première de couverture (0...)</span>
+            <input type="file" name="firstCover" accept="image/*" />
+          </label>
+
+          <div class="story-upload-note story-upload-note-success" role="status" aria-live="polite">
+            <span class="story-upload-note-icon">✓</span>
+            <span>Votre fichier doit contenir toutes les pages numérotées, commençant par la première de couverture et terminant par la quatrième de couverture, en partant de 0.</span>
+          </div>
+
+          <label>
+            <span>Choisir les fichiers de l’histoire</span>
+            <input type="file" name="storyFiles" accept=".jpg,.jpeg,.png,.webp,.gif,.svg,.pdf,.doc,.docx,.zip" multiple />
+          </label>
+
+          <div class="story-upload-preview" id="story-upload-preview" aria-live="polite">
+            <div class="story-upload-preview-header">
+              <strong>Prévisualisation</strong>
+            </div>
+            <div id="story-files-preview" class="story-files-preview"></div>
+          </div>
+
+          <div class="bd-submission-notes">
+            <p><strong>Important :</strong> votre histoire doit absolument contenir <strong>tous les fichiers</strong> de la série, en commençant par la <strong>première de couverture</strong> et en terminant par la <strong>quatrième de couverture</strong>.</p>
+            <ul>
+              <li>la <strong>première de couverture</strong> doit être numérotée <strong>0.Première de couverture.png</strong> ou <strong>0.Première de couverture.jpg</strong> ;</li>
+              <li>la <strong>quatrième de couverture</strong> doit être la dernière page du dossier, avec un numéro commençant à <strong>4</strong> ;</li>
+            </ul>
+            <p>Les planches doivent être <strong>numérotées</strong> pour être affichées dans le bon ordre. La suite commence toujours par <strong>0.</strong> et se termine par la <strong>4.</strong> de couverture.</p>
+            <p>Le programme lit les fichiers dans l’ordre des numéros, pas dans l’ordre alphabétique. Transmettez le dossier complet avec toutes les pages, dans un seul ensemble bien structuré.</p>
+          </div>
+
+          <div class="dialog-actions">
+            <button type="button" class="button button-secondary" id="cancel-story-submission">Annuler</button>
+            <button type="submit" class="button button-primary">Ajouter l’histoire</button>
+          </div>
+
+          <p id="story-submission-error" class="submission-error" aria-live="polite" hidden></p>
+          <p id="story-submission-success" class="submission-success" aria-live="polite" hidden>Ajouté avec succès</p>
+        </form>
+      </dialog>
+
+      <dialog id="story-reader-modal" class="story-reader-modal" aria-labelledby="story-reader-title">
+        <div class="story-reader-shell">
+          <div class="story-reader-header">
+            <div>
+              <p class="eyebrow story-reader-kicker">Lecture</p>
+              <h3 id="story-reader-title">Histoire</h3>
+            </div>
+            <button id="story-reader-close" class="dialog-close" type="button" aria-label="Fermer le lecteur">&times;</button>
+          </div>
+
+          <div class="story-reader-controls">
+            <button id="story-reader-prev" type="button" class="button button-secondary">Précédent</button>
+            <button id="story-reader-autoplay" type="button" class="button button-secondary story-reader-autoplay" aria-pressed="false">Lecture auto</button>
+            <span id="story-reader-counter" class="story-reader-counter">1 / 1</span>
+            <button id="story-reader-next" type="button" class="button button-primary">Suivant</button>
+          </div>
+
+          <div class="story-reader-page-actions" aria-label="Options de gestion de la BD">
+            <button id="story-reader-move-left" type="button" class="button button-secondary" hidden>←</button>
+            <button id="story-reader-delete-page" type="button" class="button button-secondary" hidden>Supprimer</button>
+            <button id="story-reader-move-right" type="button" class="button button-secondary" hidden>→</button>
+          </div>
+
+          <div class="story-reader-stage">
+            <img id="story-reader-image" src="" alt="Page de l’histoire" />
+          </div>
+        </div>
+      </dialog>
+
+      <dialog id="story-anonymous-modal" class="story-submission-modal" aria-labelledby="story-anonymous-title">
+        <div class="story-submission-form" method="dialog" novalidate>
+          <div class="dialog-header">
+            <h3 id="story-anonymous-title">Connexion requise</h3>
+            <button id="close-story-anonymous" class="dialog-close" type="button" aria-label="Fermer la fenêtre">&times;</button>
+          </div>
+
+          <img id="story-anonymous-image" src="assets/images/Connectes-toi.png" alt="Connexion nécessaire pour partager une histoire" />
+
+          <div class="dialog-actions">
+            <a id="story-anonymous-login" href="#" class="button button-primary">Se connecter</a>
+          </div>
+        </div>
+      </dialog>
+
+      <section id="edison" class="section">
+        <div class="edison-panel reveal">
+          <div class="edison-orb" aria-hidden="true"></div>
+          <div>
+            <p class="eyebrow">Une présence invisible</p>
+            <h2>Edison, le mentor bienveillant.</h2>
+            <p>
+              Edison accompagne la famille dans ses questions, ses doutes et ses découvertes.
+              Il transforme l’inconnu en apprentissage avec calme, humour et clarté, sans jamais casser l’émerveillement.
+            </p>
+            <blockquote>“Ce ne sont pas seulement les réponses qui comptent. C’est la manière de les chercher.”</blockquote>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <p>© <span id="year"></span> Bouddha &amp; Co</p>
+          <p>Créé avec cœur pour bouddha.io, entre imaginaire, nature et transmission, pour petits et grands.</p>
+          <nav class="footer-legal-nav" aria-label="Informations légales et assistance">
+            <a href="mentions-legales.html">Mentions légales</a>
+            <a href="confidentialite.html">Confidentialité</a>
+            <a href="cookies.html">Cookies et traceurs</a>
+            <a href="conditions-utilisation.html">Règles de la communauté</a>
+            <a href="conditions-don.html">Conditions de soutien</a>
+            <a href="accessibilite.html">Accessibilité</a>
+            <a href="signalement.html">Signaler un contenu</a>
+          </nav>
+        </div>
+
+        <section class="donation-panel" aria-labelledby="donation-title">
+          <div class="donation-header">
+            <p class="eyebrow donation-eyebrow">Soutien</p>
+            <h3 id="donation-title">Soutenir Bouddha &amp; Co</h3>
+            <p>Carte bancaire ou virement sécurisé par Stripe.</p>
+          </div>
+          <button id="open-donation-modal" type="button" class="button button-primary donation-button">Envoyer à Bouddha</button>
+        </section>
+      </div>
+    </footer>
+
+    <dialog id="donation-modal" class="donation-modal" aria-labelledby="donation-modal-title">
+      <form id="donation-form" class="donation-form" novalidate>
+        <div class="dialog-header donation-dialog-header">
+          <div>
+            <p class="eyebrow">Soutien sécurisé</p>
+            <h3 id="donation-modal-title">Envoyer à Bouddha</h3>
+          </div>
+          <button id="close-donation-modal" class="dialog-close" type="button" aria-label="Fermer la fenêtre de soutien">&times;</button>
+        </div>
+
+        <div class="donation-amount-grid">
+          <label class="donation-field">
+            <span>Montant</span>
+            <div class="donation-amount-input-wrap">
+              <input id="donation-amount" name="amount" type="number" min="1" max="100000" step="0.01" inputmode="decimal" autocomplete="transaction-amount" placeholder="25" required />
+              <span id="donation-currency-symbol" aria-hidden="true">€</span>
+            </div>
+          </label>
+
+          <label class="donation-field">
+            <span>Devise</span>
+            <select id="donation-currency" name="currency" autocomplete="transaction-currency">
+              <option value="eur" selected>EUR - Euro</option>
+              <option value="usd">USD - Dollar américain</option>
+              <option value="gbp">GBP - Livre sterling</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="donation-field donation-email-field">
+          <span>Adresse e-mail <small>facultative pour la carte</small></span>
+          <input id="donation-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.fr" />
+        </label>
+
+        <fieldset class="donation-frequency-fieldset">
+          <legend>Fréquence du soutien</legend>
+          <div class="donation-frequencies">
+            <label class="donation-frequency-option">
+              <input type="radio" name="donationFrequency" value="one_time" checked />
+              <span>
+                <strong>Ponctuel</strong>
+                <small>Un seul envoi</small>
+              </span>
+            </label>
+            <label class="donation-frequency-option">
+              <input type="radio" name="donationFrequency" value="weekly" />
+              <span>
+                <strong>Hebdomadaire</strong>
+                <small>Chaque semaine</small>
+              </span>
+            </label>
+            <label class="donation-frequency-option">
+              <input type="radio" name="donationFrequency" value="monthly" />
+              <span>
+                <strong>Mensuel</strong>
+                <small>Chaque mois</small>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="donation-method-fieldset">
+          <legend>Mode de paiement</legend>
+          <div class="donation-methods">
+            <label class="donation-method-option">
+              <input type="radio" name="paymentMethod" value="card" checked />
+              <span>
+                <strong>Carte bancaire</strong>
+                <small>Paiement immédiat via Stripe</small>
+              </span>
+            </label>
+            <label class="donation-method-option">
+              <input type="radio" name="paymentMethod" value="bank_transfer" />
+              <span>
+                <strong>Virement bancaire</strong>
+                <small>Instructions sécurisées envoyées par Stripe</small>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <p id="donation-bank-transfer-note" class="donation-bank-transfer-note" hidden>
+          Le virement est disponible pour les envois ponctuels en EUR. Stripe fournira des coordonnées de virement sécurisées et une référence personnelle.
+        </p>
+
+        <p id="donation-recurring-note" class="donation-recurring-note" hidden>
+          Les soutiens récurrents sont gérés par carte bancaire via Stripe. Stripe affichera le montant et la fréquence avant toute validation.
+        </p>
+
+        <label id="donation-recurring-consent" class="donation-recurring-consent" hidden>
+          <input id="donation-recurring-consent-input" name="recurringConsent" type="checkbox" value="true" />
+          <span id="donation-recurring-consent-text">Je confirme ce soutien récurrent.</span>
+        </label>
+
+        <p class="donation-security-note">
+          Le paiement est traité sur une page Stripe sécurisée. Aucune donnée bancaire ou de carte n’est collectée ni enregistrée par Bouddha &amp; Co.
+        </p>
+
+        <div class="dialog-actions donation-actions">
+          <button id="donation-submit" type="submit" class="button button-primary">Continuer vers Stripe</button>
+        </div>
+        <p id="donation-status" class="donation-status" aria-live="polite" hidden></p>
+      </form>
+    </dialog>
+
+    <dialog id="donation-result-modal" class="donation-result-modal" aria-labelledby="donation-result-title">
+      <div class="donation-result-panel">
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow">Soutien confirmé</p>
+            <h3 id="donation-result-title">Merci pour votre soutien</h3>
+          </div>
+          <button id="close-donation-result-modal" class="dialog-close" type="button" aria-label="Fermer la confirmation de soutien">&times;</button>
+        </div>
+        <div class="donation-result-mark" aria-hidden="true">♥</div>
+        <p id="donation-result-message"></p>
+        <button id="manage-recurring-donation" type="button" class="button button-secondary" hidden>Gérer ou annuler mon soutien</button>
+      </div>
+    </dialog>
+
+    <aside id="author-message-bubble" class="author-message-bubble" aria-labelledby="author-message-title" hidden>
+      <div class="author-message-bubble-header">
+        <div>
+          <p class="eyebrow">Échanges</p>
+          <h2 id="author-message-title">Discussion de création</h2>
+        </div>
+        <div class="author-message-bubble-actions">
+          <button id="minimize-author-message-bubble" class="author-message-minimize" type="button" aria-label="Réduire la discussion" aria-expanded="true">−</button>
+          <button id="close-author-message-bubble" class="dialog-close" type="button" aria-label="Fermer les messages">&times;</button>
+        </div>
+      </div>
+      <label class="author-message-selector">
+        <span>Canal Discord</span>
+        <select id="author-message-channel" name="channel"></select>
+      </label>
+      <a id="open-author-message-channel" class="author-message-channel-link" href="https://discord.com/channels/1531156784897851402/1531156785417818134" target="_blank" rel="noopener noreferrer">Ouvrir ce canal sur Discord</a>
+      <div id="author-message-list" class="author-message-list" aria-live="polite"></div>
+      <form id="author-message-form" class="author-message-form">
+        <label>
+          <span>Votre message</span>
+          <textarea id="author-message-input" name="message" rows="4" maxlength="1000" placeholder="Écrivez un message que vous pourrez ensuite publier dans le canal Discord choisi." required></textarea>
+        </label>
+        <button type="submit" class="button button-primary">Préparer le message</button>
+      </form>
+      <p class="author-message-help">Choisissez un canal puis ouvrez Discord pour y poursuivre la discussion. Le site ne lit ni n’écrit dans vos canaux Discord.</p>
+    </aside>
+
+    <button id="open-author-message-bubble" class="author-message-trigger" type="button" aria-label="Ouvrir la discussion de création" aria-controls="author-message-bubble" aria-expanded="false" hidden>
+      <span class="author-message-trigger-icon" aria-hidden="true">✉</span>
+      <span class="author-message-trigger-label">Discussion</span>
+      <span id="author-message-unread-count" class="author-message-unread-count" hidden>0</span>
+    </button>
+
+  </body>
+</html>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+  <title id="title">Illustration de fond</title>
+  <desc id="desc">Un fond coloré et lumineux représentant un univers naturel.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#0f1f2d"/>
+      <stop offset="52%" stop-color="#123b3f"/>
+      <stop offset="100%" stop-color="#081a20"/>
+    </linearGradient>
+    <linearGradient id="sunGlow" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#8ef6d2" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#8ef6d2" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg)"/>
+  <circle cx="600" cy="110" r="80" fill="url(#sunGlow)" opacity="0.9"/>
+  <circle cx="600" cy="110" r="42" fill="#d7ffe8" opacity="0.75"/>
+  <path d="M0 330 C120 280, 180 260, 260 300 S430 390, 540 330 S690 290, 800 330 L800 520 L0 520 Z" fill="#163d2d" opacity="0.88"/>
+  <path d="M0 360 C90 340, 160 330, 240 360 S430 430, 540 380 S700 340, 800 390 L800 520 L0 520 Z" fill="#0e6253" opacity="0.8"/>
+  <g fill="none" stroke="#d7ffe8" stroke-width="4" opacity="0.68">
+    <path d="M80 160 C120 120, 170 120, 210 160"/>
+    <path d="M140 120 L170 190"/>
+    <path d="M640 245 C680 210, 725 205, 760 240"/>
+  </g>
+  <g fill="#d7ffe8" opacity="0.8">
+    <circle cx="165" cy="210" r="7"/>
+    <circle cx="270" cy="180" r="6"/>
+    <circle cx="390" cy="220" r="7"/>
+    <circle cx="525" cy="185" r="6"/>
+  </g>
+  <g>
+    <rect x="90" y="290" width="170" height="110" rx="16" fill="#0f1f2d" opacity="0.62"/>
+    <rect x="120" y="310" width="110" height="72" rx="11" fill="#7ef0c6" opacity="0.22"/>
+    <circle cx="170" cy="330" r="18" fill="#d7ffe8" opacity="0.75"/>
+  </g>
+</svg>

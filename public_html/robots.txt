@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin.html
+Disallow: /admin-login.html
+Disallow: /reset-password.html
+Disallow: /uploads/
+
+Sitemap: https://bouddhaandco.fr/sitemap.xml
