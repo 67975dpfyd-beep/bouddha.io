@@ -1,0 +1,17 @@
+{
+    "name": "99%",
+    "short_name": "99%",
+    "description": "Programme vivant pour faire évoluer l'application avec la communauté.",
+    "start_url": "index.html",
+    "display": "standalone",
+    "background_color": "#08090d",
+    "theme_color": "#b3fa73",
+    "icons": [
+        {
+            "src": "logo-99-forum.png",
+            "sizes": "1254x1254",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}

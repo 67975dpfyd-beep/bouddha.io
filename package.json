@@ -5,7 +5,9 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "qa:site": "cd public_html && npm run qa",
+    "qa": "npm run qa:site"
   },
   "dependencies": {
     "cors": "^2.8.5",

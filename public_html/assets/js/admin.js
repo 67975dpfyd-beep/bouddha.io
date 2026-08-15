@@ -513,9 +513,9 @@ function renderAdminSubmissionItem(submission, index) {
             ${isSuperAdmin ? `<button type="button" class="button button-secondary admin-approve-btn" data-index="${index}">
               ${submission.status === 'approved' ? 'Retirer la validation' : 'Valider'}
             </button>` : ''}
-            <button type="button" class="button button-primary admin-delete-btn" data-index="${index}">
-              Supprimer
-            </button>
+            ${isSuperAdmin ? `<button type="button" class="button button-primary admin-delete-btn" data-index="${index}">
+              Supprimer · modération
+            </button>` : ''}
           </div>
         </div>
       </div>
@@ -601,6 +601,15 @@ function toggleSubmissionStatus(index) {
 }
 
 async function deleteSubmission(index) {
+  const session = getStoredAdminSession();
+  const isSuperAdmin = Boolean(
+    session?.role === 'super_admin' ||
+    normalizeAdminEmail(session?.email || '') === DEFAULT_ADMIN.email.toLowerCase()
+  );
+  if (!isSuperAdmin) {
+    showAdminActionToast('Seul le super administrateur peut supprimer la publication d’un autre membre.', true);
+    return;
+  }
   const submissions = getSubmittedManuscripts();
   const target = submissions[Number(index)];
   if (!target) return;

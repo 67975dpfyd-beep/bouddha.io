@@ -1,7 +1,9 @@
 import 'dotenv/config';
 
 import path from 'node:path';
+import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { mkdir, writeFile } from 'node:fs/promises';
 import express from 'express';
 import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
@@ -31,6 +33,78 @@ const supportedCardCurrencies = new Set(['eur', 'usd', 'gbp']);
 const bankTransferCurrencies = new Set(['eur']);
 const maximumDonationAmount = 100000;
 const donationFrequencies = new Set(['one_time', 'weekly', 'monthly']);
+const chatGroups = new Map([
+  ['climat', { id: 'climat', name: 'Climat et biodiversité', description: 'Transition écologique, ressources, mobilité et protection du vivant.' }],
+  ['justice-sociale', { id: 'justice-sociale', name: 'Justice sociale', description: 'Inégalités, solidarité, travail, logement et inclusion.' }],
+  ['democratie', { id: 'democratie', name: 'Démocratie et citoyenneté', description: 'Participation, institutions, libertés publiques et vie collective.' }],
+  ['education-sante', { id: 'education-sante', name: 'Éducation et santé', description: 'Accès aux savoirs, prévention, soins et bien-être.' }],
+  ['numerique', { id: 'numerique', name: 'Numérique et société', description: 'Intelligence artificielle, données, médias et souveraineté numérique.' }],
+]);
+const chatMessages = new Map([...chatGroups.keys()].map((id) => [id, []]));
+const chatStreams = new Map();
+const siteAssistantContext = `Tu es un assistant officiel de Bouddha & Co et de son espace citoyen 99 %.
+Réponds en français, avec un ton clair, bienveillant et concret. Tu connais l'organisation du site :
+- Bouddha & Co (/) est l'accueil principal consacré aux histoires, chroniques, personnages, auteurs et autrices.
+- Les membres disposent d'un badge public personnalisable avec avatar, présentation, images et histoires partagées.
+- Les manuscrits sont proposés par les membres puis validés avant publication. Un auteur peut supprimer son propre contenu ; le super-administrateur peut modérer tout contenu offensant.
+- Les dons servent à soutenir le projet et sont traités avec Stripe. Le site n'impose pas d'abonnement pour accéder à ses rubriques.
+- L'espace 99 % (/99/) réunit le programme participatif, un forum riche, un chat instantané par groupes d'enjeux sociétaux, les profils et les outils IA.
+- Le forum permet la mise en page, les fichiers et médias, les réactions et la mise en avant des idées en créditant leur auteur ou autrice.
+- Le chat propose notamment les groupes climat et biodiversité, justice sociale, démocratie et citoyenneté, éducation et santé, numérique et société.
+- La page Outils (/99/ia.html) permet de choisir ChatGPT, Gemini, Claude ou Grok.
+N'invente jamais l'état d'un compte, d'un don, d'une publication ou d'une connexion. Si une information n'est pas dans le contexte public fourni, dis-le. Ne demande jamais de mot de passe ni de clé API. Quand c'est utile, indique précisément la page du site à ouvrir.`;
+const aiProviderConfig = {
+  openai: {
+    name: 'ChatGPT',
+    key: String(process.env.OPENAI_API_KEY || ''),
+    endpoint: 'https://api.openai.com/v1/chat/completions',
+    accountUrl: 'https://chatgpt.com/',
+    developerUrl: 'https://platform.openai.com/api-keys',
+    signInMethods: ['E-mail', 'Google', 'Microsoft', 'Apple'],
+    models: [
+      { id: 'gpt-5.1', name: 'GPT-5.1', capabilities: ['conversation', 'raisonnement', 'code', 'vision'] },
+      { id: 'gpt-5-mini', name: 'GPT-5 mini', capabilities: ['conversation', 'rapidite', 'code', 'vision'] },
+      { id: 'gpt-5-nano', name: 'GPT-5 nano', capabilities: ['conversation', 'rapidite'] },
+    ],
+  },
+  anthropic: {
+    name: 'Claude',
+    key: String(process.env.ANTHROPIC_API_KEY || ''),
+    endpoint: 'https://api.anthropic.com/v1/messages',
+    accountUrl: 'https://claude.ai/',
+    developerUrl: 'https://console.anthropic.com/settings/keys',
+    signInMethods: ['E-mail', 'Google', 'Apple'],
+    models: [
+      { id: 'claude-opus-4-1-20250805', name: 'Claude Opus 4.1', capabilities: ['conversation', 'raisonnement', 'code', 'vision', 'documents'] },
+      { id: 'claude-sonnet-4-20250514', name: 'Claude Sonnet 4', capabilities: ['conversation', 'raisonnement', 'code', 'vision', 'documents'] },
+      { id: 'claude-3-5-haiku-latest', name: 'Claude Haiku', capabilities: ['conversation', 'rapidite', 'documents'] },
+    ],
+  },
+  xai: {
+    name: 'Grok',
+    key: String(process.env.XAI_API_KEY || ''),
+    endpoint: 'https://api.x.ai/v1/chat/completions',
+    accountUrl: 'https://grok.com/',
+    developerUrl: 'https://console.x.ai/',
+    signInMethods: ['Compte xAI', 'Google', 'Apple', 'Compte X'],
+    models: [
+      { id: 'grok-4.3', name: 'Grok 4.3', capabilities: ['conversation', 'raisonnement', 'code', 'vision', 'actualite'] },
+      { id: 'grok-build-0.1', name: 'Grok Build', capabilities: ['code', 'raisonnement'] },
+    ],
+  },
+  google: {
+    name: 'Gemini',
+    key: String(process.env.GEMINI_API_KEY || ''),
+    endpoint: 'https://generativelanguage.googleapis.com/v1beta/models',
+    accountUrl: 'https://gemini.google.com/',
+    developerUrl: 'https://aistudio.google.com/apikey',
+    signInMethods: ['Compte Google', 'OAuth Google pour l’API'],
+    models: [
+      { id: 'gemini-3.5-flash', name: 'Gemini 3.5 Flash', capabilities: ['conversation', 'rapidite', 'code', 'vision', 'documents'] },
+      { id: 'gemini-2.5-pro', name: 'Gemini 2.5 Pro', capabilities: ['conversation', 'raisonnement', 'code', 'vision', 'documents'] },
+    ],
+  },
+};
 
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
@@ -175,7 +249,36 @@ app.post('/api/stripe/webhook', express.raw({ type: 'application/json' }), (requ
   }
 });
 
-app.use(express.json({ limit: '10kb', type: 'application/json' }));
+app.post('/api/99/forum/uploads', express.raw({ type: 'application/octet-stream', limit: '50mb' }), async (request, response) => {
+  const rawName = String(request.headers['x-file-name'] || 'fichier');
+  const originalName = (() => { try { return decodeURIComponent(rawName); } catch { return rawName; } })().slice(0, 180);
+  const mimeType = String(request.headers['x-file-type'] || 'application/octet-stream').slice(0, 120);
+  if (!Buffer.isBuffer(request.body) || !request.body.length) return response.status(400).json({ error: 'Le fichier est vide.' });
+  const originalExtension = path.extname(originalName).toLowerCase().replace(/[^.a-z0-9]/g, '').slice(0, 12);
+  const storedName = `${Date.now()}-${randomUUID()}${originalExtension}`;
+  const uploadDirectory = path.join(__dirname, 'uploads', 'forum');
+  try {
+    await mkdir(uploadDirectory, { recursive: true });
+    await writeFile(path.join(uploadDirectory, storedName), request.body, { flag: 'wx' });
+    return response.status(201).json({ url: `/uploads/forum/${storedName}`, downloadUrl: `/uploads/forum/${storedName}?download=1&name=${encodeURIComponent(originalName || 'fichier')}`, name: originalName || 'fichier', type: mimeType, size: request.body.length });
+  } catch (error) {
+    console.warn('Forum upload failed', { message: error.message });
+    return response.status(500).json({ error: 'Impossible d’enregistrer ce fichier.' });
+  }
+});
+
+app.get('/uploads/forum/:fileName', (request, response) => {
+  const fileName = String(request.params.fileName || '');
+  if (!/^[0-9]+-[0-9a-f-]{36}(?:\.[a-z0-9]{1,11})?$/i.test(fileName)) return response.status(404).send('Fichier introuvable.');
+  const filePath = path.join(__dirname, 'uploads', 'forum', fileName);
+  if (request.query.download === '1') {
+    const requestedName = String(request.query.name || 'piece-jointe').replace(/[\r\n"\\/]/g, '_').slice(0, 180);
+    return response.download(filePath, requestedName);
+  }
+  return response.sendFile(filePath);
+});
+
+app.use(express.json({ limit: '64kb', type: 'application/json' }));
 
 const checkoutRateLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -183,6 +286,222 @@ const checkoutRateLimiter = rateLimit({
   standardHeaders: 'draft-8',
   legacyHeaders: false,
   message: { error: 'Trop de tentatives. Réessayez dans quelques minutes.' },
+});
+
+const chatWriteRateLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 30,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: { error: 'Trop de messages. Patientez quelques instants.' },
+});
+
+const aiRateLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 12,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: { error: 'Trop de demandes IA. Patientez une minute.' },
+});
+
+app.get('/api/99/ai/catalog', (request, response) => {
+  const providers = Object.entries(aiProviderConfig).map(([id, provider]) => ({
+    id,
+    name: provider.name,
+    configured: Boolean(provider.key),
+    accountUrl: provider.accountUrl,
+    developerUrl: provider.developerUrl,
+    signInMethods: provider.signInMethods,
+    models: provider.models,
+  }));
+  return response.json({ providers });
+});
+
+app.post('/api/99/ai/chat', aiRateLimiter, async (request, response) => {
+  const providerId = String(request.body?.provider || '');
+  const model = String(request.body?.model || '');
+  const prompt = String(request.body?.prompt || '').trim().slice(0, 12000);
+  const siteSnapshot = String(request.body?.siteContext || '').trim().slice(0, 20000);
+  const messages = Array.isArray(request.body?.messages)
+    ? request.body.messages.slice(-12).map((item) => ({
+        role: item?.role === 'assistant' ? 'assistant' : 'user',
+        content: String(item?.content || '').trim().slice(0, 12000),
+      })).filter((item) => item.content)
+    : [];
+  const provider = aiProviderConfig[providerId];
+  if (!provider) return response.status(400).json({ error: 'Fournisseur IA inconnu.' });
+  if (!provider.models.some((candidate) => candidate.id === model)) return response.status(400).json({ error: 'Modèle IA indisponible.' });
+  if (!prompt) return response.status(400).json({ error: 'Écrivez une demande avant de l’envoyer.' });
+  if (!provider.key) return response.status(503).json({ error: `${provider.name} n’est pas encore configuré sur le serveur.` });
+
+  try {
+    const isAnthropic = providerId === 'anthropic';
+    const isGemini = providerId === 'google';
+    const assistantContext = siteSnapshot
+      ? `${siteAssistantContext}\n\nVoici un aperçu du contenu public actuellement visible sur le site :\n${siteSnapshot}`
+      : siteAssistantContext;
+    const openAiMessages = [{ role: 'system', content: assistantContext }, ...(messages.length ? messages : [{ role: 'user', content: prompt }])];
+    const geminiMessages = (messages.length ? messages : [{ role: 'user', content: prompt }]).map((message) => ({
+      role: message.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: message.content }],
+    }));
+    const endpoint = isGemini ? `${provider.endpoint}/${encodeURIComponent(model)}:generateContent` : provider.endpoint;
+    const upstream = await fetch(endpoint, {
+      method: 'POST',
+      headers: isAnthropic
+        ? { 'content-type': 'application/json', 'x-api-key': provider.key, 'anthropic-version': '2023-06-01' }
+        : isGemini
+          ? { 'content-type': 'application/json', 'x-goog-api-key': provider.key }
+          : { 'content-type': 'application/json', authorization: `Bearer ${provider.key}` },
+      body: JSON.stringify(isAnthropic
+        ? { model, system: assistantContext, max_tokens: 1800, messages: messages.length ? messages : [{ role: 'user', content: prompt }] }
+        : isGemini
+          ? { systemInstruction: { parts: [{ text: assistantContext }] }, contents: geminiMessages, generationConfig: { maxOutputTokens: 1800 } }
+          : { model, messages: openAiMessages, ...(providerId === 'openai' ? { max_completion_tokens: 1800 } : { max_tokens: 1800 }) }),
+      signal: AbortSignal.timeout(90000),
+    });
+    const payload = await upstream.json().catch(() => ({}));
+    if (!upstream.ok) {
+      console.warn('AI provider request rejected', { provider: providerId, status: upstream.status, type: payload?.error?.type });
+      return response.status(502).json({ error: `La demande à ${provider.name} a échoué. Vérifiez la clé, le crédit et l’accès au modèle.` });
+    }
+    const answer = isAnthropic
+      ? payload.content?.filter((item) => item.type === 'text').map((item) => item.text).join('\n')
+      : isGemini
+        ? payload.candidates?.[0]?.content?.parts?.map((item) => item.text || '').join('\n')
+        : payload.choices?.[0]?.message?.content;
+    if (!answer) return response.status(502).json({ error: `${provider.name} n’a retourné aucun texte.` });
+    return response.json({ answer, provider: provider.name, model });
+  } catch (error) {
+    console.warn('AI provider unavailable', { provider: providerId, message: error.message });
+    return response.status(502).json({ error: `${provider.name} est momentanément inaccessible.` });
+  }
+});
+
+function normalizeChatText(value, maximumLength) {
+  return String(value || '').trim().replace(/\s+/g, ' ').slice(0, maximumLength);
+}
+
+function broadcastChatMessage(groupId, message) {
+  const payload = `event: message\ndata: ${JSON.stringify(message)}\n\n`;
+  (chatStreams.get(groupId) || new Set()).forEach((stream) => stream.write(payload));
+}
+
+app.get('/api/99/chat/groups', (request, response) => {
+  return response.json({ groups: [...chatGroups.values()] });
+});
+
+app.post('/api/99/chat/groups', chatWriteRateLimiter, (request, response) => {
+  const name = normalizeChatText(request.body?.name, 70);
+  const description = normalizeChatText(request.body?.description, 220);
+  if (name.length < 3) return response.status(400).json({ error: 'Le nom du groupe doit contenir au moins 3 caractères.' });
+
+  const baseId = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'groupe';
+  let id = baseId;
+  let suffix = 2;
+  while (chatGroups.has(id)) id = `${baseId}-${suffix++}`;
+  const group = { id, name, description: description || 'Groupe de discussion citoyenne.' };
+  chatGroups.set(id, group);
+  chatMessages.set(id, []);
+  return response.status(201).json({ group });
+});
+
+app.get('/api/99/chat/groups/:groupId/messages', (request, response) => {
+  const groupId = String(request.params.groupId || '');
+  if (!chatGroups.has(groupId)) return response.status(404).json({ error: 'Groupe introuvable.' });
+  return response.json({ messages: chatMessages.get(groupId) || [] });
+});
+
+app.post('/api/99/chat/groups/:groupId/messages', chatWriteRateLimiter, (request, response) => {
+  const groupId = String(request.params.groupId || '');
+  if (!chatGroups.has(groupId)) return response.status(404).json({ error: 'Groupe introuvable.' });
+  const author = normalizeChatText(request.body?.author, 40);
+  const text = normalizeChatText(request.body?.message, 1200);
+  if (!author || !text) return response.status(400).json({ error: 'Le nom et le message sont requis.' });
+
+  const message = { id: randomUUID(), groupId, author, text, createdAt: new Date().toISOString(), likes: [] };
+  const messages = chatMessages.get(groupId) || [];
+  messages.push(message);
+  if (messages.length > 200) messages.splice(0, messages.length - 200);
+  chatMessages.set(groupId, messages);
+  broadcastChatMessage(groupId, message);
+  return response.status(201).json({ message });
+});
+
+app.post('/api/99/chat/groups/:groupId/messages/:messageId/like', chatWriteRateLimiter, (request, response) => {
+  const groupId = String(request.params.groupId || '');
+  const messageId = String(request.params.messageId || '');
+  const voterId = normalizeChatText(request.body?.voterId, 100);
+  if (!chatGroups.has(groupId)) return response.status(404).json({ error: 'Groupe introuvable.' });
+  if (!voterId) return response.status(400).json({ error: 'Identifiant de vote requis.' });
+  const message = (chatMessages.get(groupId) || []).find((item) => item.id === messageId);
+  if (!message) return response.status(404).json({ error: 'Message introuvable.' });
+  message.likes = Array.isArray(message.likes) ? message.likes : [];
+  const liked = !message.likes.includes(voterId);
+  message.likes = liked ? [...message.likes, voterId] : message.likes.filter((id) => id !== voterId);
+  const reaction = { messageId, groupId, likes: message.likes.length, liked, voterId };
+  const payload = `event: reaction\ndata: ${JSON.stringify(reaction)}\n\n`;
+  (chatStreams.get(groupId) || new Set()).forEach((stream) => stream.write(payload));
+  return response.json(reaction);
+});
+
+app.delete('/api/99/chat/groups/:groupId/messages/:messageId', chatWriteRateLimiter, (request, response) => {
+  const groupId = String(request.params.groupId || '');
+  const messageId = String(request.params.messageId || '');
+  const requester = normalizeChatText(request.body?.requester, 40).toLocaleLowerCase('fr-FR');
+  const isSuperAdmin = request.body?.isSuperAdmin === true;
+  const messages = chatMessages.get(groupId) || [];
+  const messageIndex = messages.findIndex((item) => item.id === messageId);
+  if (messageIndex < 0) return response.status(404).json({ error: 'Message introuvable.' });
+  const message = messages[messageIndex];
+  if (!isSuperAdmin && requester !== String(message.author || '').trim().toLocaleLowerCase('fr-FR')) {
+    return response.status(403).json({ error: 'Vous pouvez supprimer uniquement vos propres messages.' });
+  }
+  messages.splice(messageIndex, 1);
+  chatMessages.set(groupId, messages);
+  const payload = `event: deletion\ndata: ${JSON.stringify({ groupId, messageId })}\n\n`;
+  (chatStreams.get(groupId) || new Set()).forEach((stream) => stream.write(payload));
+  return response.json({ deleted: true, messageId });
+});
+
+app.get('/api/99/chat/featured', (request, response) => {
+  const featured = [];
+  chatMessages.forEach((messages, groupId) => {
+    const group = chatGroups.get(groupId);
+    messages.forEach((message) => featured.push({
+      type: 'chat',
+      id: message.id,
+      groupId,
+      groupName: group?.name || 'Chat',
+      author: message.author,
+      text: message.text,
+      likes: Array.isArray(message.likes) ? message.likes.length : 0,
+      createdAt: message.createdAt,
+    }));
+  });
+  featured.sort((a, b) => b.likes - a.likes || new Date(b.createdAt) - new Date(a.createdAt));
+  return response.json({ featured: featured.filter((item) => item.likes > 0).slice(0, 12) });
+});
+
+app.get('/api/99/chat/groups/:groupId/stream', (request, response) => {
+  const groupId = String(request.params.groupId || '');
+  if (!chatGroups.has(groupId)) return response.status(404).end();
+
+  response.setHeader('Content-Type', 'text/event-stream');
+  response.setHeader('Cache-Control', 'no-cache, no-transform');
+  response.setHeader('Connection', 'keep-alive');
+  response.flushHeaders();
+  response.write(`event: connected\ndata: ${JSON.stringify({ groupId })}\n\n`);
+
+  const streams = chatStreams.get(groupId) || new Set();
+  streams.add(response);
+  chatStreams.set(groupId, streams);
+  const heartbeat = setInterval(() => response.write(': heartbeat\n\n'), 25000);
+  request.on('close', () => {
+    clearInterval(heartbeat);
+    streams.delete(response);
+    if (!streams.size) chatStreams.delete(groupId);
+  });
 });
 
 app.post('/api/donations/checkout-session', checkoutRateLimiter, async (request, response) => {
@@ -197,8 +516,8 @@ app.post('/api/donations/checkout-session', checkoutRateLimiter, async (request,
       line_items: createDonationLineItem(donation.amount, donation.currency, donation.frequency),
       submit_type: 'donate',
       locale: 'fr',
-      success_url: `${siteUrl}/?donation=return&session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${siteUrl}/?donation=cancelled`,
+      success_url: `${siteUrl}${request.body?.returnPath === '/99/' ? '/99/' : '/'}?donation=return&session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${siteUrl}${request.body?.returnPath === '/99/' ? '/99/' : '/'}?donation=cancelled`,
       metadata: {
         purpose: 'donation',
         payment_method_choice: donation.paymentMethod,

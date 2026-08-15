@@ -52,8 +52,8 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="assets/css/style.css?v=20260815-perf-tune-v1" />
-    <script defer src="assets/js/app.js?v=20260815-perf-tune-v1"></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=20260815-fullscreen-reader-v3" />
+    <script defer src="assets/js/app.js?v=20260815-upload-storage-fix-v7"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Aller directement au contenu principal</a>
@@ -63,15 +63,7 @@
     <header class="site-header">
       <a href="#" class="header-brand-button" id="header-profile-trigger" aria-label="Accéder au compte">
         <div class="header-brand-group">
-          <img
-            class="header-logo"
-            src="assets/images/logo du site.png"
-            alt="Bouddha & Co"
-            width="144"
-            height="144"
-            loading="eager"
-            decoding="async"
-          />
+          <img class="header-logo" src="assets/images/logo du site.png" alt="Bouddha & Co" width="144" height="144" loading="eager" decoding="async" />
           <span class="header-user-badge" data-user-badge hidden aria-label="Badge utilisateur personnalisé">
             <span class="profile-badge-stage" data-user-badge-stage>
               <span class="profile-badge-mark" data-user-badge-mark aria-hidden="true"></span>
@@ -94,6 +86,10 @@
         <a href="#famille">La famille</a>
         <a href="#chronique">Chronique</a>
         <a href="#edison">Edison</a>
+        <a class="site-99-link" href="/99/" aria-label="Découvrir le site 99%">
+          <img src="/99/logo-99-forum.png" alt="" width="1254" height="1254" />
+          <span>99%</span>
+        </a>
       </nav>
 
       <div class="header-actions">
@@ -252,6 +248,21 @@
                 <input type="email" name="email" id="user-profile-email-input" autocomplete="email" placeholder="prenom@mail.com" />
               </label>
             </div>
+
+            <fieldset class="profile-author-title-fieldset">
+              <legend>Comment souhaitez-vous être crédité·e&nbsp;?</legend>
+              <p>Ce choix sera repris automatiquement lorsque vous publierez une histoire.</p>
+              <div class="profile-author-title-options">
+                <label class="profile-author-title-option">
+                  <input type="radio" name="authorTitle" value="auteur" required />
+                  <span><span class="profile-author-title-icon" aria-hidden="true">A</span><strong>Auteur</strong><small>Crédité comme auteur</small></span>
+                </label>
+                <label class="profile-author-title-option">
+                  <input type="radio" name="authorTitle" value="autrice" />
+                  <span><span class="profile-author-title-icon" aria-hidden="true">A</span><strong>Autrice</strong><small>Créditée comme autrice</small></span>
+                </label>
+              </div>
+            </fieldset>
 
             <div class="user-profile-actions">
               <button type="submit" class="button button-primary">Enregistrer</button>
@@ -582,14 +593,7 @@
               <span class="magic-spark one"></span>
               <span class="magic-spark two"></span>
               <span class="magic-spark three"></span>
-            <img
-              class="visual-orb-image"
-              src="assets/Personnages/Edison.png"
-              alt="Représentation d'Edison"
-              loading="eager"
-              decoding="async"
-              fetchpriority="high"
-            />
+              <img class="visual-orb-image" src="assets/Personnages/Edison.png" alt="Représentation d'Edison" width="1672" height="941" loading="eager" decoding="async" fetchpriority="high" />
             </div>
             <div class="visual-bubble bubble-a">🌿 Nature</div>
             <div class="visual-bubble bubble-b">🤖 Edison</div>
@@ -606,17 +610,17 @@
 
         <div class="cards-grid three-up universe-cards-grid">
           <article class="info-card reveal">
-            <img class="card-image card-image-compact" src="assets/images/landscape explorer.png" alt="Illustration de l'exploration de la nature" loading="lazy" decoding="async" />
+            <img class="card-image card-image-compact" src="assets/images/landscape explorer.png" alt="Illustration de l'exploration de la nature" width="1536" height="1024" loading="lazy" decoding="async" />
             <h3>Explorer</h3>
             <p>Observer la flore, la faune et les mystères d’une nature riche, colorée et pleine de surprises.</p>
           </article>
           <article class="info-card reveal">
-            <img class="card-image card-image-compact" src="assets/images/Cerveau.png" alt="Illustration d'Edison qui aide à comprendre" loading="lazy" decoding="async" />
+            <img class="card-image card-image-compact" src="assets/images/Cerveau.png" alt="Illustration d'Edison qui aide à comprendre" width="1536" height="1024" loading="lazy" decoding="async" />
             <h3>Comprendre</h3>
             <p>Edison transforme les questions en réponses claires, simples et adaptées aux enfants.</p>
           </article>
           <article class="info-card reveal">
-            <img class="card-image card-image-compact" src="assets/images/La famille s'amuse.png" alt="Illustration de la famille en partage" loading="lazy" decoding="async" />
+            <img class="card-image card-image-compact" src="assets/images/La famille s'amuse.png" alt="Illustration de la famille en partage" width="1402" height="1122" loading="lazy" decoding="async" />
             <h3>Partager</h3>
             <p>Des moments doux, drôles et sincères entre Bouddha, Laura, Nina et Oscar.</p>
           </article>
@@ -631,67 +635,67 @@
 
         <div class="cards-grid four-up family-cards-grid">
           <article class="person-card reveal" data-character="bouddha">
-            <img class="card-image" src="assets/Personnages/Bouddha.png" alt="Portrait de Bouddha" loading="lazy" decoding="async" />
+            <img class="card-image" src="assets/Personnages/Bouddha.png" alt="Portrait de Bouddha" width="1448" height="1086" loading="lazy" decoding="async" />
             <div class="avatar">B</div>
             <h3>Bouddha</h3>
             <p>Capitaine de l'aventure, curieux et toujours prêt à transformer une idée en découverte.</p>
           </article>
           <article class="person-card reveal" data-character="laura">
-            <img class="card-image" src="assets/Personnages/Laura.png" alt="Portrait de Laura" loading="lazy" decoding="async" />
+            <img class="card-image" src="assets/Personnages/Laura.png" alt="Portrait de Laura" width="1672" height="941" loading="lazy" decoding="async" />
             <div class="avatar">L</div>
             <h3>Laura</h3>
             <p>Regard sensible et observateur, elle voit la poésie dans les détails du quotidien.</p>
           </article>
           <article class="person-card reveal" data-character="nina">
-            <img class="card-image" src="assets/Personnages/Nina.png" alt="Portrait de Nina" loading="lazy" decoding="async" />
+            <img class="card-image" src="assets/Personnages/Nina.png" alt="Portrait de Nina" width="1672" height="941" loading="lazy" decoding="async" />
             <div class="avatar">N</div>
             <h3>Nina</h3>
             <p>Ses questions simples ouvrent les plus grandes conversations.</p>
           </article>
           <article class="person-card reveal" data-character="oscar">
-            <img class="card-image" src="assets/Personnages/Oscar.png" alt="Portrait d’Oscar" loading="lazy" decoding="async" />
+            <img class="card-image" src="assets/Personnages/Oscar.png" alt="Portrait d’Oscar" width="1672" height="941" loading="lazy" decoding="async" />
             <div class="avatar">O</div>
             <h3>Oscar</h3>
             <p>Compagnon fidèle et malicieux, il détecte l'aventure avant tout le monde.</p>
           </article>
           <article class="person-card reveal" data-character="edison">
-            <img class="card-image" src="assets/Personnages/Edison.png" alt="Portrait d'Edison" loading="lazy" decoding="async" />
+            <img class="card-image" src="assets/Personnages/Edison.png" alt="Portrait d'Edison" width="1672" height="941" loading="lazy" decoding="async" />
             <div class="avatar">E</div>
             <h3>Edison</h3>
             <p>Guide discret de la tribu, il relie imagination et apprentissage avec bienveillance.</p>
           </article>
           <article class="person-card reveal" data-character="zakari">
-            <img class="card-image" src="assets/Personnages/Zakari.png" alt="Portrait de Zakari" loading="lazy" decoding="async" />
+            <img class="card-image" src="assets/Personnages/Zakari.png" alt="Portrait de Zakari" width="1254" height="1254" loading="lazy" decoding="async" />
             <div class="avatar">Z</div>
             <h3>Zakari</h3>
             <p>Explorateur intuitif, il transforme chaque surprise en piste d'enquete.</p>
           </article>
           <article class="person-card reveal" data-character="nora">
-            <img class="card-image" src="assets/Personnages/Nora.png" alt="Portrait de Nora" loading="lazy" decoding="async" />
+            <img class="card-image" src="assets/Personnages/Nora.png" alt="Portrait de Nora" width="1536" height="1024" loading="lazy" decoding="async" />
             <div class="avatar">N</div>
             <h3>Nora</h3>
             <p>Esprit vif et creatif, elle apporte de la couleur a chaque expedition.</p>
           </article>
           <article class="person-card reveal" data-character="journaliste">
-            <img class="card-image" src="assets/Personnages/Le journaliste.png" alt="Portrait du journaliste" loading="lazy" decoding="async" />
+            <img class="card-image" src="assets/Personnages/Le journaliste.png" alt="Portrait du journaliste" width="1183" height="1329" loading="lazy" decoding="async" />
             <div class="avatar">J</div>
             <h3>Le journaliste</h3>
             <p>Temoin des aventures, il capture les moments forts pour les partager.</p>
           </article>
           <article class="person-card reveal" data-character="macron">
-            <img class="card-image" src="assets/Personnages/Macron surpris.png" alt="Portrait de Macron surpris" loading="lazy" decoding="async" />
+            <img class="card-image" src="assets/Personnages/Macron surpris.png" alt="Portrait de Macron surpris" width="1672" height="941" loading="lazy" decoding="async" />
             <div class="avatar">M</div>
             <h3>Macron surpris</h3>
             <p>Invite inattendu, il apporte une note de decalage et d'humour dans le recit.</p>
           </article>
           <article class="person-card reveal" data-character="samba">
-            <img class="card-image" src="assets/Personnages/Samba.png" alt="Portrait de Samba" loading="lazy" decoding="async" />
+            <img class="card-image" src="assets/Personnages/Samba.png" alt="Portrait de Samba" width="1254" height="1254" loading="lazy" decoding="async" />
             <div class="avatar">S</div>
             <h3>Samba</h3>
             <p>Energie solaire de la bande, toujours pret a lancer une nouvelle mission.</p>
           </article>
           <article class="person-card reveal" data-character="strateges">
-            <img class="card-image" src="assets/Personnages/Les stratèges.png" alt="Portrait des stratèges" loading="lazy" decoding="async" />
+            <img class="card-image" src="assets/Personnages/Les stratèges.png" alt="Portrait des stratèges" width="1586" height="992" loading="lazy" decoding="async" />
             <div class="avatar">S</div>
             <h3>Les stratèges</h3>
             <p>Leur force: observer, anticiper et guider la tribu vers les meilleures decisions.</p>
@@ -722,25 +726,8 @@
             </label>
           </div>
 
-          <fieldset class="story-author-role-fieldset">
-            <legend>Vous publiez en tant que</legend>
-            <div class="story-author-role-options">
-              <label class="story-author-role-option">
-                <input type="radio" name="authorRole" value="auteur" required />
-                <span class="story-author-role-orb">
-                  <span class="story-author-role-mark" aria-hidden="true">A</span>
-                  <strong>Auteur</strong>
-                </span>
-              </label>
-              <label class="story-author-role-option">
-                <input type="radio" name="authorRole" value="autrice" />
-                <span class="story-author-role-orb">
-                  <span class="story-author-role-mark" aria-hidden="true">A</span>
-                  <strong>Autrice</strong>
-                </span>
-              </label>
-            </div>
-          </fieldset>
+          <input type="hidden" name="authorRole" id="story-author-role-field" value="auteur" />
+          <p class="story-author-credit">Votre histoire sera créditée automatiquement&nbsp;: <strong id="story-author-role-label">Auteur</strong>. <button type="button" id="story-author-profile-trigger">Modifier dans mon profil</button></p>
 
           <div class="story-badge-settings-action">
             <button id="story-badge-settings-trigger" class="story-badge-settings-button" type="button" aria-label="Modifies ton badge">
@@ -760,13 +747,13 @@
           </label>
 
           <label>
-            <span>Première de couverture (0...)</span>
+            <span>Image de couverture (facultative)</span>
             <input type="file" name="firstCover" accept="image/*" />
           </label>
 
           <div class="story-upload-note story-upload-note-success" role="status" aria-live="polite">
             <span class="story-upload-note-icon">✓</span>
-            <span>Votre fichier doit contenir toutes les pages numérotées, commençant par la première de couverture et terminant par la quatrième de couverture, en partant de 0.</span>
+            <span>Tous les noms de fichiers sont acceptés. Vous pourrez vérifier leur ordre dans la prévisualisation avant l’envoi.</span>
           </div>
 
           <label>
@@ -782,13 +769,13 @@
           </div>
 
           <div class="bd-submission-notes">
-            <p><strong>Important :</strong> votre histoire doit absolument contenir <strong>tous les fichiers</strong> de la série, en commençant par la <strong>première de couverture</strong> et en terminant par la <strong>quatrième de couverture</strong>.</p>
+            <p><strong>Envoi libre :</strong> une contribution peut être transmise avec un ou plusieurs fichiers, quel que soit leur nom.</p>
             <ul>
-              <li>la <strong>première de couverture</strong> doit être numérotée <strong>0.Première de couverture.png</strong> ou <strong>0.Première de couverture.jpg</strong> ;</li>
-              <li>la <strong>quatrième de couverture</strong> doit être la dernière page du dossier, avec un numéro commençant à <strong>4</strong> ;</li>
+              <li>la couverture séparée est facultative ; à défaut, la première image servira de miniature ;</li>
+              <li>aucun numéro ni mention « quatrième de couverture » n’est obligatoire ;</li>
+              <li>utilisez les flèches de la prévisualisation pour placer les fichiers dans l’ordre souhaité.</li>
             </ul>
-            <p>Les planches doivent être <strong>numérotées</strong> pour être affichées dans le bon ordre. La suite commence toujours par <strong>0.</strong> et se termine par la <strong>4.</strong> de couverture.</p>
-            <p>Le programme lit les fichiers dans l’ordre des numéros, pas dans l’ordre alphabétique. Transmettez le dossier complet avec toutes les pages, dans un seul ensemble bien structuré.</p>
+            <p>La contribution sera toujours placée <strong>en attente de modération</strong>. Elle ne sera publiée que si vous l’acceptez depuis votre dashboard.</p>
           </div>
 
           <div class="dialog-actions">
@@ -815,6 +802,7 @@
             <button id="story-reader-prev" type="button" class="button button-secondary">Précédent</button>
             <button id="story-reader-autoplay" type="button" class="button button-secondary story-reader-autoplay" aria-pressed="false">Lecture auto</button>
             <span id="story-reader-counter" class="story-reader-counter">1 / 1</span>
+            <button id="story-reader-fullscreen" type="button" class="button button-secondary" aria-pressed="false">Plein écran</button>
             <button id="story-reader-next" type="button" class="button button-primary">Suivant</button>
           </div>
 
@@ -826,6 +814,7 @@
 
           <div class="story-reader-stage">
             <img id="story-reader-image" src="" alt="Page de l’histoire" />
+            <p class="story-reader-navigation-hint"><span class="desktop-reader-hint">Espace ou molette pour avancer</span><span class="mobile-reader-hint">Faites défiler pour changer de page</span></p>
           </div>
         </div>
       </dialog>
@@ -837,7 +826,7 @@
             <button id="close-story-anonymous" class="dialog-close" type="button" aria-label="Fermer la fenêtre">&times;</button>
           </div>
 
-          <img id="story-anonymous-image" src="assets/images/Connectes-toi.png" alt="Connexion nécessaire pour partager une histoire" />
+          <img id="story-anonymous-image" src="assets/images/Connectes-toi.png" alt="Connexion nécessaire pour partager une histoire" width="1402" height="1122" loading="lazy" decoding="async" />
 
           <div class="dialog-actions">
             <a id="story-anonymous-login" href="#" class="button button-primary">Se connecter</a>
@@ -895,7 +884,7 @@
             <p class="eyebrow">Soutien sécurisé</p>
             <h3 id="donation-modal-title">Envoyer à Bouddha</h3>
           </div>
-          <button id="close-donation-modal" class="dialog-close" type="button" aria-label="Fermer la fenêtre de soutien">&times;</button>
+          <button id="close-donation-modal" class="dialog-close" type="button" aria-label="Fermer la fenêtre de don">&times;</button>
         </div>
 
         <div class="donation-amount-grid">
@@ -923,13 +912,13 @@
         </label>
 
         <fieldset class="donation-frequency-fieldset">
-          <legend>Fréquence du soutien</legend>
+          <legend>Fréquence du don</legend>
           <div class="donation-frequencies">
             <label class="donation-frequency-option">
               <input type="radio" name="donationFrequency" value="one_time" checked />
               <span>
                 <strong>Ponctuel</strong>
-                <small>Un seul envoi</small>
+                <small>Un seul don</small>
               </span>
             </label>
             <label class="donation-frequency-option">
@@ -970,16 +959,16 @@
         </fieldset>
 
         <p id="donation-bank-transfer-note" class="donation-bank-transfer-note" hidden>
-          Le virement est disponible pour les envois ponctuels en EUR. Stripe fournira des coordonnées de virement sécurisées et une référence personnelle.
+          Le virement est disponible pour les dons ponctuels en EUR. Stripe fournira des coordonnées de virement sécurisées et une référence personnelle.
         </p>
 
         <p id="donation-recurring-note" class="donation-recurring-note" hidden>
-          Les soutiens récurrents sont gérés par carte bancaire via Stripe. Stripe affichera le montant et la fréquence avant toute validation.
+          Les dons récurrents sont gérés par carte bancaire via Stripe. Stripe affichera le montant et la fréquence avant toute validation.
         </p>
 
         <label id="donation-recurring-consent" class="donation-recurring-consent" hidden>
           <input id="donation-recurring-consent-input" name="recurringConsent" type="checkbox" value="true" />
-          <span id="donation-recurring-consent-text">Je confirme ce soutien récurrent.</span>
+          <span id="donation-recurring-consent-text">Je confirme ce don récurrent.</span>
         </label>
 
         <p class="donation-security-note">
@@ -1000,11 +989,11 @@
             <p class="eyebrow">Soutien confirmé</p>
             <h3 id="donation-result-title">Merci pour votre soutien</h3>
           </div>
-          <button id="close-donation-result-modal" class="dialog-close" type="button" aria-label="Fermer la confirmation de soutien">&times;</button>
+          <button id="close-donation-result-modal" class="dialog-close" type="button" aria-label="Fermer la confirmation de don">&times;</button>
         </div>
         <div class="donation-result-mark" aria-hidden="true">♥</div>
         <p id="donation-result-message"></p>
-        <button id="manage-recurring-donation" type="button" class="button button-secondary" hidden>Gérer ou annuler mon soutien</button>
+        <button id="manage-recurring-donation" type="button" class="button button-secondary" hidden>Gérer ou annuler mon don</button>
       </div>
     </dialog>
 

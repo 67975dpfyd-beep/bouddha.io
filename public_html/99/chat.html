@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Chat instantané de 99% organisé en groupes sur les enjeux sociétaux."><title>Chat instantané – 99%</title>
+    <link rel="icon" href="logo-99-forum.png" type="image/png"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="styles.css?v=20260815-owner-delete-v22">
+</head>
+<body>
+    <header class="site-header"><div class="header-identity"><a class="shared-user" href="profile.html" data-shared-user><span class="shared-user-avatar" data-shared-user-avatar aria-hidden="true">?</span><span class="shared-user-name" data-shared-user-name>Se connecter</span></a><a class="brand" href="index.html" aria-label="Accueil 99%"><span class="brand-mark"><img src="logo-99-forum.png" alt="" width="1254" height="1254"></span></a></div><nav class="nav-links" aria-label="Navigation principale"><a class="bouddha-home-link" href="/"><img src="/assets/images/logo du site.png" alt="" width="144" height="144"><span>Retour à l’accueil</span></a><a href="index.html">Accueil 99%</a><a href="programme.html">Programme</a><a href="forum.html">Forum</a><a href="chat.html" aria-current="page">Chat</a><a href="profile.html">Profil</a><a href="index.html#soutien">Soutien</a><a href="support.html">Support</a></nav></header>
+    <main class="chat-page">
+        <section class="workspace-hero chat-intro"><p class="eyebrow">Temps réel</p><h1>Chat citoyen.</h1><p>Rejoins un groupe consacré à un enjeu sociétal ou crée un nouvel espace de discussion.</p></section>
+        <section class="chat-shell">
+            <aside class="chat-groups" aria-label="Groupes de discussion">
+                <div class="chat-groups-heading"><div><p class="eyebrow">Enjeux</p><h2>Groupes</h2></div><button class="chat-add-group" type="button" data-open-group-dialog aria-label="Créer un groupe">+</button></div>
+                <div class="chat-group-list" data-chat-groups></div>
+            </aside>
+            <div class="chat-room">
+                <header class="chat-room-heading"><div><span class="chat-live-dot" aria-hidden="true"></span><small data-chat-connection>Connexion…</small><h2 data-chat-room-title>Choisis un groupe</h2><p data-chat-room-description></p></div></header>
+                <div class="chat-message-list" data-chat-messages aria-live="polite" aria-label="Messages du groupe"></div>
+                <form class="chat-compose" data-chat-form><label class="sr-only" for="chat-message">Message</label><textarea id="chat-message" name="message" rows="2" maxlength="1200" placeholder="Écrire un message…" required></textarea><button class="button primary" type="submit">Envoyer</button></form>
+                <p class="chat-status" data-chat-status role="status"></p>
+            </div>
+        </section>
+    </main>
+    <dialog class="shared-login-dialog" data-group-dialog aria-labelledby="group-dialog-title"><form class="shared-login-panel" data-group-form><div class="shared-login-heading"><div><span class="shared-login-eyebrow">Nouvel enjeu</span><h2 id="group-dialog-title">Créer un groupe</h2></div><button class="shared-login-close" type="button" data-close-group-dialog aria-label="Fermer">&times;</button></div><label><span>Nom du groupe</span><input name="name" maxlength="70" required placeholder="Ex. Agriculture et alimentation"></label><label><span>Description</span><textarea name="description" rows="4" maxlength="220" placeholder="Quel enjeu sera discuté ?"></textarea></label><button class="button primary" type="submit">Créer le groupe</button><p data-group-status role="status"></p></form></dialog>
+    <footer class="site-footer"><span>© 2026 99%</span><div><a href="privacy.html">Confidentialité</a><a href="support.html">Support</a></div></footer><script src="script.js?v=20260815-owner-delete-v22"></script>
+</body></html>

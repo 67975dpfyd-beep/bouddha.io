@@ -8,7 +8,10 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "check": "node --check server.js && node --check assets/js/app.js && node --check assets/js/admin.js"
+    "check": "node --check server.js && node --check assets/js/app.js && node --check assets/js/admin.js && node --check 99/script.js",
+    "audit:assets": "node scripts/audit-assets.js",
+    "audit:dom": "node scripts/audit-dom.js",
+    "qa": "npm run check && npm run audit:assets && npm run audit:dom"
   },
   "engines": {
     "node": ">=20.0.0"

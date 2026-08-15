@@ -2,6 +2,9 @@ const menuToggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.site-nav');
 const body = document.body;
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prefersReducedData = Boolean(navigator.connection?.saveData);
+const hasCoarsePointer = !window.matchMedia('(pointer: fine)').matches;
+const shouldEnableMotion = !prefersReducedMotion && !prefersReducedData && !hasCoarsePointer;
 const glowOne = document.querySelector('.glow-one');
 const glowTwo = document.querySelector('.glow-two');
 const pageSections = document.querySelectorAll('main .section[id]');
@@ -2199,11 +2202,15 @@ function sortStoryReaderPages(pages = []) {
   return [...entries]
     .map((page, index) => {
       const pageValue = typeof page === 'string' ? page : (page?.src || page?.url || page?.dataUrl || '');
-      const pageName = String(pageValue || '').split('/').pop() || `page-${index + 1}`;
+      const isGeneratedUrl = /^(?:data:|blob:)/i.test(String(pageValue || ''));
+      const pageName = isGeneratedUrl
+        ? `page-${index + 1}`
+        : (String(pageValue || '').split('/').pop() || `page-${index + 1}`);
       const pageInfo = getStoryPageSortInfo(pageName);
 
       return {
         page,
+        originalIndex: index,
         pageName,
         pageInfo,
       };
@@ -2217,6 +2224,9 @@ function sortStoryReaderPages(pages = []) {
         return a.pageInfo.number - b.pageInfo.number;
       }
 
+      const aHasNumber = a.pageInfo.number !== Number.MAX_SAFE_INTEGER;
+      const bHasNumber = b.pageInfo.number !== Number.MAX_SAFE_INTEGER;
+      if (!aHasNumber || !bHasNumber) return a.originalIndex - b.originalIndex;
       return a.pageName.localeCompare(b.pageName, 'fr', { numeric: true, sensitivity: 'base' });
     })
     .map(({ page }) => page);
@@ -2230,6 +2240,7 @@ function openStoryReader({
   manuscriptTitle = '',
   manuscriptAuthor = '',
   manuscriptEmail = '',
+  nextStoryLoader = null,
 } = {}) {
   const modal = document.getElementById('story-reader-modal');
   const image = document.getElementById('story-reader-image');
@@ -2238,6 +2249,8 @@ function openStoryReader({
   const prevButton = document.getElementById('story-reader-prev');
   const nextButton = document.getElementById('story-reader-next');
   const autoplayButton = document.getElementById('story-reader-autoplay');
+  const fullscreenButton = document.getElementById('story-reader-fullscreen');
+  const readerStage = modal?.querySelector('.story-reader-stage');
   const moveLeftButton = document.getElementById('story-reader-move-left');
   const moveRightButton = document.getElementById('story-reader-move-right');
   const deletePageButton = document.getElementById('story-reader-delete-page');
@@ -2259,20 +2272,24 @@ function openStoryReader({
     manuscriptAuthor: String(manuscriptAuthor || '').trim(),
     manuscriptEmail: String(manuscriptEmail || '').trim(),
   };
+  modal.classList.toggle('can-edit-pages', Boolean(canEdit));
   currentStoryIndex = clamp(startIndex, 0, storyPages.length - 1);
+  let readerWheelLocked = false;
+  let readerTouchStartY = 0;
 
   const syncReader = () => {
     const currentPage = currentStoryPages[currentStoryIndex] || storyPages[0];
     image.src = currentPage || '';
     image.alt = `${currentStoryLabel} - page ${currentStoryIndex + 1}`;
-    image.title = storyPages.length > 1 ? 'Cliquer pour avancer' : 'Ouvrir la page';
-    image.style.cursor = storyPages.length > 1 ? 'pointer' : 'default';
+    image.title = currentStoryPages.length > 1 || nextStoryLoader ? 'Cliquer pour avancer' : 'Ouvrir la page';
+    image.style.cursor = currentStoryPages.length > 1 || nextStoryLoader ? 'pointer' : 'default';
     title.textContent = currentStoryLabel;
     counter.textContent = `${currentStoryIndex + 1} / ${currentStoryPages.length}`;
     prevButton.disabled = currentStoryIndex <= 0;
     prevButton.textContent = currentStoryIndex <= 0 ? 'Début' : 'Précédent';
-    nextButton.textContent = currentStoryIndex >= currentStoryPages.length - 1 ? 'Fermer' : 'Suivant';
-    nextButton.setAttribute('aria-label', currentStoryIndex >= currentStoryPages.length - 1 ? 'Fermer le lecteur' : 'Afficher la page suivante');
+    const isLastPage = currentStoryIndex >= currentStoryPages.length - 1;
+    nextButton.textContent = isLastPage ? (nextStoryLoader ? 'Histoire suivante' : 'Fermer') : 'Suivant';
+    nextButton.setAttribute('aria-label', isLastPage ? (nextStoryLoader ? 'Commencer l’histoire suivante' : 'Fermer le lecteur') : 'Afficher la page suivante');
 
     if (moveLeftButton) {
       moveLeftButton.hidden = !canEdit;
@@ -2293,6 +2310,11 @@ function openStoryReader({
       autoplayButton.classList.toggle('is-active', isAutoPlaying);
       autoplayButton.setAttribute('aria-pressed', String(isAutoPlaying));
     }
+    if (fullscreenButton) {
+      const isFullscreen = document.fullscreenElement === modal;
+      fullscreenButton.textContent = isFullscreen ? 'Quitter le plein écran' : 'Plein écran';
+      fullscreenButton.setAttribute('aria-pressed', String(isFullscreen));
+    }
   };
 
   const stopAutoPlay = () => {
@@ -2306,10 +2328,9 @@ function openStoryReader({
   const startAutoPlay = () => {
     if (currentStoryPages.length <= 1) return;
     stopAutoPlay();
-    storyReaderAutoPlayTimer = window.setInterval(() => {
+    storyReaderAutoPlayTimer = window.setInterval(async () => {
       if (currentStoryIndex >= currentStoryPages.length - 1) {
-        stopAutoPlay();
-        modal.close();
+        await goForward();
         return;
       }
 
@@ -2327,19 +2348,54 @@ function openStoryReader({
     syncReader();
   };
 
+  const goForward = async () => {
+    if (currentStoryIndex < currentStoryPages.length - 1) {
+      goToPage(currentStoryIndex + 1);
+      return true;
+    }
+
+    if (!nextStoryLoader) {
+      stopAutoPlay();
+      modal.close();
+      return false;
+    }
+
+    const loadFollowingStory = nextStoryLoader;
+    nextButton.disabled = true;
+    nextButton.textContent = 'Chargement…';
+    try {
+      const followingStory = await loadFollowingStory();
+      const followingPages = sortStoryReaderPages(followingStory?.pages || []);
+      if (!followingPages.length) {
+        nextStoryLoader = null;
+        syncReader();
+        return false;
+      }
+
+      currentStoryPages = followingPages;
+      currentStoryLabel = String(followingStory.label || 'Histoire').trim() || 'Histoire';
+      canEdit = Boolean(followingStory.canEdit);
+      currentEditableStoryContext = {
+        manuscriptTitle: String(followingStory.manuscriptTitle || currentStoryLabel).trim(),
+        manuscriptAuthor: String(followingStory.manuscriptAuthor || '').trim(),
+        manuscriptEmail: String(followingStory.manuscriptEmail || '').trim(),
+      };
+      nextStoryLoader = followingStory.nextStoryLoader || null;
+      currentStoryIndex = 0;
+      modal.classList.toggle('can-edit-pages', canEdit);
+      syncReader();
+      return true;
+    } finally {
+      nextButton.disabled = false;
+    }
+  };
+
   prevButton.onclick = () => {
     if (currentStoryIndex <= 0) return;
     goToPage(currentStoryIndex - 1);
   };
 
-  nextButton.onclick = () => {
-    if (currentStoryIndex >= currentStoryPages.length - 1) {
-      stopAutoPlay();
-      modal.close();
-      return;
-    }
-    goToPage(currentStoryIndex + 1);
-  };
+  nextButton.onclick = () => { void goForward(); };
 
   if (moveLeftButton) {
     moveLeftButton.onclick = () => {
@@ -2385,14 +2441,47 @@ function openStoryReader({
     startAutoPlay();
   };
 
-  image.onclick = () => {
-    if (currentStoryIndex >= currentStoryPages.length - 1) {
-      stopAutoPlay();
-      modal.close();
-      return;
+  const toggleFullscreen = async () => {
+    try {
+      if (document.fullscreenElement === modal) {
+        await document.exitFullscreen();
+      } else if (modal.requestFullscreen) {
+        await modal.requestFullscreen({ navigationUI: 'hide' });
+      } else {
+        modal.classList.toggle('is-expanded-reader');
+      }
+      syncReader();
+    } catch {
+      modal.classList.toggle('is-expanded-reader');
+      syncReader();
     }
-    goToPage(currentStoryIndex + 1);
   };
+
+  if (fullscreenButton) fullscreenButton.onclick = toggleFullscreen;
+
+  const handleFullscreenChange = () => syncReader();
+  document.addEventListener('fullscreenchange', handleFullscreenChange);
+
+  if (readerStage) {
+    readerStage.onwheel = (event) => {
+      if (Math.abs(event.deltaY) < 18 || readerWheelLocked) return;
+      event.preventDefault();
+      readerWheelLocked = true;
+      if (event.deltaY > 0) void goForward();
+      if (event.deltaY < 0 && currentStoryIndex > 0) goToPage(currentStoryIndex - 1);
+      window.setTimeout(() => { readerWheelLocked = false; }, 420);
+    };
+    readerStage.ontouchstart = (event) => { readerTouchStartY = event.changedTouches?.[0]?.clientY || 0; };
+    readerStage.ontouchend = (event) => {
+      const endY = event.changedTouches?.[0]?.clientY || 0;
+      const distance = readerTouchStartY - endY;
+      if (Math.abs(distance) < 42) return;
+      if (distance > 0) void goForward();
+      if (distance < 0 && currentStoryIndex > 0) goToPage(currentStoryIndex - 1);
+    };
+  }
+
+  image.onclick = () => { void goForward(); };
 
   const handleReaderKeydown = (event) => {
     if (!modal.open) return;
@@ -2405,7 +2494,7 @@ function openStoryReader({
 
     if (event.key === 'ArrowRight' || event.key === 'PageDown' || event.key === ' ') {
       event.preventDefault();
-      nextButton.click();
+      void goForward();
       return;
     }
 
@@ -2442,6 +2531,14 @@ function openStoryReader({
     stopAutoPlay();
     image.onclick = null;
     modal.onkeydown = null;
+    if (document.fullscreenElement === modal) document.exitFullscreen().catch(() => {});
+    document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    if (readerStage) {
+      readerStage.onwheel = null;
+      readerStage.ontouchstart = null;
+      readerStage.ontouchend = null;
+    }
+    if (fullscreenButton) fullscreenButton.onclick = null;
     if (autoplayButton) {
       autoplayButton.onclick = null;
     }
@@ -2474,7 +2571,7 @@ function setupSelectionGlow() {
 
 function setupNeonButtonMotion() {
   const buttons = document.querySelectorAll('.add-story-button');
-  if (!window.matchMedia('(pointer: fine)').matches) return;
+  if (!shouldEnableMotion) return;
 
   buttons.forEach((button) => {
     let buttonFrame = null;
@@ -2524,6 +2621,11 @@ async function openCardStoryReader(card) {
 
   const isUserProposal = card.classList.contains('timeline-manuscript-card');
   const label = card.dataset.storyLabel || card.querySelector('h3')?.textContent?.trim() || 'Histoire';
+  const readableCards = [...(chronicleTrack?.querySelectorAll('.timeline-card[data-story-card]') || [])]
+    .filter((item) => !item.classList.contains('timeline-card-placeholder'));
+  const cardIndex = readableCards.indexOf(card);
+  const nextCard = cardIndex >= 0 ? readableCards[cardIndex + 1] : null;
+  const nextStoryLoader = nextCard ? () => getStoryReaderDescriptor(nextCard) : null;
 
   if (isUserProposal) {
     const rawPages = card.dataset.storyPages || '';
@@ -2533,7 +2635,7 @@ async function openCardStoryReader(card) {
     const manuscriptEmail = card.dataset.manuscriptEmail || '';
     const canEdit = isCurrentUserAllowedToEditStory(manuscriptAuthor, manuscriptEmail);
     if (pages.length) {
-      openStoryReader({ pages, label, canEdit, manuscriptTitle, manuscriptAuthor, manuscriptEmail });
+      openStoryReader({ pages, label, canEdit, manuscriptTitle, manuscriptAuthor, manuscriptEmail, nextStoryLoader });
     }
     return;
   }
@@ -2544,8 +2646,41 @@ async function openCardStoryReader(card) {
   const frontImage = card.querySelector('.timeline-cover-front')?.getAttribute('src');
   const pages = await discoverAdventurePages(adventureNumber, frontImage, frontImage);
   if (pages.length) {
-    openStoryReader({ pages, label });
+    openStoryReader({ pages, label, nextStoryLoader });
   }
+}
+
+async function getStoryReaderDescriptor(card) {
+  if (!card) return null;
+
+  const label = card.dataset.storyLabel || card.querySelector('h3')?.textContent?.trim() || 'Histoire';
+  const readableCards = [...(chronicleTrack?.querySelectorAll('.timeline-card[data-story-card]') || [])]
+    .filter((item) => !item.classList.contains('timeline-card-placeholder'));
+  const cardIndex = readableCards.indexOf(card);
+  const nextCard = cardIndex >= 0 ? readableCards[cardIndex + 1] : null;
+  const nextStoryLoader = nextCard ? () => getStoryReaderDescriptor(nextCard) : null;
+
+  if (card.classList.contains('timeline-manuscript-card')) {
+    const pages = parseStoryPagesData(card.dataset.storyPages || '');
+    const manuscriptTitle = card.dataset.manuscriptTitle || label;
+    const manuscriptAuthor = card.dataset.manuscriptAuthor || '';
+    const manuscriptEmail = card.dataset.manuscriptEmail || '';
+    return {
+      pages,
+      label,
+      canEdit: isCurrentUserAllowedToEditStory(manuscriptAuthor, manuscriptEmail),
+      manuscriptTitle,
+      manuscriptAuthor,
+      manuscriptEmail,
+      nextStoryLoader,
+    };
+  }
+
+  const adventureNumber = Number(card.dataset.adventureNumber || card.dataset.adventureIndex || 0);
+  if (!adventureNumber) return null;
+  const frontImage = card.querySelector('.timeline-cover-front')?.getAttribute('src');
+  const pages = await discoverAdventurePages(adventureNumber, frontImage, frontImage);
+  return { pages, label, nextStoryLoader };
 }
 
 function getNewestManuscriptCard() {
@@ -2722,6 +2857,7 @@ function saveUserProfileFromForm(event) {
   const formData = new FormData(form);
   const nextUsername = String(formData.get('username') || '').trim();
   const nextEmail = String(formData.get('email') || '').trim();
+  const nextAuthorTitle = normalizeManuscriptAuthorRole(formData.get('authorTitle'));
 
   const currentSession = getStoredAdminSession();
   if (!currentSession?.loggedIn) {
@@ -2766,6 +2902,7 @@ function saveUserProfileFromForm(event) {
     avatar: accountToUpdate.avatar || currentSession.avatar || currentSession.picture || currentSession.photoURL || null,
     provider: accountToUpdate.provider || currentSession.provider || 'local',
     badge: normalizeUserBadge(accountToUpdate.badge || currentSession.badge),
+    authorTitle: nextAuthorTitle,
   };
 
   try {
@@ -2785,6 +2922,7 @@ function saveUserProfileFromForm(event) {
       rights: Array.isArray(updatedAccount.rights) ? updatedAccount.rights : (Array.isArray(currentSession.rights) ? currentSession.rights : []),
       avatar: updatedAccount.avatar || currentSession.avatar || currentSession.picture || currentSession.photoURL || null,
       provider: updatedAccount.provider || currentSession.provider || 'local',
+      authorTitle: nextAuthorTitle,
       loggedIn: true,
     };
 
@@ -2802,7 +2940,7 @@ function saveUserProfileFromForm(event) {
 function isSuperAdminSession(session = null) {
   const normalizedRole = normalizeRoleName(session?.role || 'guest');
   const email = normalizeAdminEmail(session?.email || '');
-  return normalizedRole === 'super_admin' || normalizedRole === 'admin' || email === 'bouddha692026@icloud.com' || email === 'admin@bouddhaandco.fr';
+  return normalizedRole === 'super_admin' || email === 'bouddha692026@icloud.com' || email === 'admin@bouddhaandco.fr';
 }
 
 function deleteSubmittedManuscriptByIndex(index) {
@@ -2812,6 +2950,11 @@ function deleteSubmittedManuscriptByIndex(index) {
   const targetIndex = Number(index);
   const target = manuscripts[targetIndex];
   if (!target) return;
+  const session = getStoredAdminSession();
+  if (!isSuperAdminSession(session) && !isManuscriptOwnedBySession(target, session)) {
+    showActionToast('Vous pouvez supprimer uniquement vos propres créations.', true);
+    return;
+  }
 
   const confirmedTitle = String(target.title || 'Cette création').trim() || 'Cette création';
   const shouldDelete = window.confirm(`Supprimer la création “${confirmedTitle}” ?`);
@@ -2857,6 +3000,7 @@ function openUserProfileModal() {
     const emailPreviewNode = document.getElementById('user-profile-email-preview');
     const nameInput = document.getElementById('user-profile-name-input');
     const emailInput = document.getElementById('user-profile-email-input');
+    const authorTitleInput = modal.querySelector(`input[name="authorTitle"][value="${normalizeManuscriptAuthorRole(session.authorTitle)}"]`);
     const creationList = document.getElementById('user-profile-creations-list');
 
     if (titleNode) titleNode.textContent = `Badge de ${username}`;
@@ -2869,13 +3013,14 @@ function openUserProfileModal() {
     if (emailPreviewNode) emailPreviewNode.textContent = email;
     if (nameInput) nameInput.value = username;
     if (emailInput) emailInput.value = email;
+    if (authorTitleInput) authorTitleInput.checked = true;
     closeUserBadgeSettings();
     populateUserBadgeForm(session);
     syncUserBadgeAppearance(session);
 
     if (creationList) {
       const manuscripts = getStoredSubmittedManuscripts();
-      const allowDelete = isSuperAdminSession(session);
+      const allowDelete = true;
       const userCreations = Array.isArray(manuscripts)
         ? manuscripts
             .map((item, index) => ({ ...item, __index: index }))
@@ -3052,15 +3197,15 @@ function setupDynamicHeader() {
     openUserBadgeSettings();
   });
 
+  document.getElementById('story-author-profile-trigger')?.addEventListener('click', () => {
+    document.getElementById('story-submission-modal')?.close();
+    openUserProfileModal();
+  });
+
   const profileModal = document.getElementById('user-profile-modal');
   profileModal?.addEventListener('click', (event) => {
     const deleteButton = event.target.closest('[data-manuscript-delete-index]');
     if (!deleteButton) return;
-
-    const session = getStoredAdminSession();
-    if (!isSuperAdminSession(session)) {
-      return;
-    }
 
     const manuscriptIndex = Number(deleteButton.dataset.manuscriptDeleteIndex);
     deleteSubmittedManuscriptByIndex(manuscriptIndex);
@@ -3138,7 +3283,7 @@ function setupRevealSequence() {
 }
 
 function setupNeonPointerParallax() {
-  if (prefersReducedMotion || !body || !window.matchMedia('(pointer: fine)').matches) return;
+  if (!shouldEnableMotion || !body) return;
 
   let pendingFrame = null;
   let latestX = window.innerWidth / 2;
@@ -3166,7 +3311,7 @@ function setupNeonPointerParallax() {
 }
 
 function setupInteractiveCardTilt() {
-  if (prefersReducedMotion || !window.matchMedia('(pointer: fine)').matches) return;
+  if (!shouldEnableMotion) return;
 
   const interactiveCards = document.querySelectorAll('.info-card, .person-card, .book-card, .comic-card, .edison-panel');
   interactiveCards.forEach((card) => {
@@ -3200,13 +3345,14 @@ function setupInteractiveCardTilt() {
 }
 
 function setupNeonParticles() {
-  if (prefersReducedMotion || !body || !window.matchMedia('(pointer: fine)').matches) return;
+  if (!shouldEnableMotion || !body) return;
 
   const particlesLayer = document.createElement('div');
   particlesLayer.className = 'neon-particles';
   particlesLayer.setAttribute('aria-hidden', 'true');
 
-  const particleCount = 8;
+  const viewportArea = window.innerWidth * window.innerHeight;
+  const particleCount = viewportArea >= 1_250_000 ? 8 : 4;
   for (let i = 0; i < particleCount; i += 1) {
     const particle = document.createElement('span');
     particle.className = 'neon-particle';
@@ -3349,10 +3495,24 @@ function applyTimelineImageFallback(imageNode) {
   if (!(imageNode instanceof HTMLImageElement) || imageNode.dataset.timelineImageFallback === 'true') return;
 
   imageNode.dataset.timelineImageFallback = 'true';
+  const fallbackTimeoutMs = 9000;
+  const fallbackTimeout = window.setTimeout(() => {
+    if (imageNode.dataset.timelineImageFallbackUsed === 'true') return;
+    if (imageNode.naturalWidth > 0) return;
+    imageNode.dataset.timelineImageFallbackUsed = 'true';
+    imageNode.src = CHRONICLE_COVER_FALLBACK;
+  }, fallbackTimeoutMs);
+
+  const cancelFallbackTimer = () => {
+    window.clearTimeout(fallbackTimeout);
+  };
+
+  imageNode.addEventListener('load', cancelFallbackTimer, { once: true });
   imageNode.addEventListener('error', () => {
     if (imageNode.dataset.timelineImageFallbackUsed === 'true') return;
     imageNode.dataset.timelineImageFallbackUsed = 'true';
     imageNode.src = CHRONICLE_COVER_FALLBACK;
+    cancelFallbackTimer();
   }, { once: true });
 }
 
@@ -3642,7 +3802,37 @@ function applyVoteToggle(targetKey = '', voteType = 'like', fallback = { likes: 
 function readFileAsDataUrl(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result || ''));
+    reader.onload = () => {
+      const source = String(reader.result || '');
+      const isCompressibleImage = /^image\/(?:jpeg|jpg|png|webp)$/i.test(String(file?.type || ''));
+      if (!isCompressibleImage || Number(file?.size || 0) < 350 * 1024) {
+        resolve(source);
+        return;
+      }
+
+      const image = new Image();
+      image.onload = () => {
+        try {
+          const maximumSide = 1920;
+          const scale = Math.min(1, maximumSide / Math.max(image.naturalWidth || 1, image.naturalHeight || 1));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+          canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+          const context = canvas.getContext('2d', { alpha: true });
+          if (!context) {
+            resolve(source);
+            return;
+          }
+          context.drawImage(image, 0, 0, canvas.width, canvas.height);
+          const compressed = canvas.toDataURL('image/webp', 0.82);
+          resolve(compressed.length < source.length ? compressed : source);
+        } catch {
+          resolve(source);
+        }
+      };
+      image.onerror = () => resolve(source);
+      image.src = source;
+    };
     reader.onerror = () => reject(new Error('Impossible de lire le fichier'));
     reader.readAsDataURL(file);
   });
@@ -3714,7 +3904,9 @@ function getPreferredStoryCover(entries = []) {
 }
 
 function sortStoryFiles(files = []) {
-  return [...files].sort((a, b) => {
+  return [...files].map((file, originalIndex) => ({ file, originalIndex })).sort((aEntry, bEntry) => {
+    const a = aEntry.file;
+    const b = bEntry.file;
     const aInfo = getStoryPageSortInfo(a.name || '');
     const bInfo = getStoryPageSortInfo(b.name || '');
 
@@ -3722,12 +3914,14 @@ function sortStoryFiles(files = []) {
       return aInfo.isCover ? -1 : 1;
     }
 
-    if (aInfo.number !== bInfo.number) {
+    const aHasNumber = aInfo.number !== Number.MAX_SAFE_INTEGER;
+    const bHasNumber = bInfo.number !== Number.MAX_SAFE_INTEGER;
+    if (aHasNumber && bHasNumber && aInfo.number !== bInfo.number) {
       return aInfo.number - bInfo.number;
     }
 
-    return aInfo.label.localeCompare(bInfo.label) || String(a.name || '').localeCompare(String(b.name || ''));
-  });
+    return aEntry.originalIndex - bEntry.originalIndex;
+  }).map((entry) => entry.file);
 }
 
 function getOfficialStoryCardTitle(chapterNumber, title) {
@@ -3770,36 +3964,42 @@ async function discoverChronicleCovers() {
     {
       adventureNumber: 2,
       title: getOfficialStoryCardTitle(2, 'Safari'),
+      coverPath: 'assets/images/chapter-2-cover.png',
       folderNames: ['Chapitre 2 = Safari'],
       aliases: ['0.Première de couverture.png', '0.Première de couverture.png', '0.Premiere de couverture.png', 'Première de couverture.png', 'Première de couverture.png', 'Premiere de couverture.png']
     },
     {
       adventureNumber: 3,
       title: getOfficialStoryCardTitle(3, 'Le monde aquatique'),
+      coverPath: 'assets/images/chapter-3-cover.png',
       folderNames: ['Chapitre 3 = Le monde aquatique'],
       aliases: ['0.Première de couverture du monde aquatique.png', '0.Première de couverture du monde aquatique.png', '0.Premiere de couverture du monde aquatique.png', 'Première de couverture du monde aquatique.png', 'Première de couverture du monde aquatique.png', 'Premiere de couverture du monde aquatique.png', 'Première de couverture.png', 'Première de couverture.png']
     },
     {
       adventureNumber: 4,
       title: getOfficialStoryCardTitle(4, 'Le journaliste'),
+      coverPath: 'assets/images/chapter-4-cover.png',
       folderNames: ['Chapitre 4 = Le journaliste'],
       aliases: ['0.Première de couverture.png', '0.Première de couverture.png', '0.Premiere de couverture.png', 'Première de couverture.png', 'Première de couverture.png', 'Premiere de couverture.png']
     },
     {
       adventureNumber: 5,
       title: getOfficialStoryCardTitle(5, 'Le monde moderne'),
+      coverPath: 'assets/images/chapter-5-cover.png',
       folderNames: ['Chapitre 5 = Le monde modèrne', 'Chapitre 5 = Le monde modèrne', 'Chapitre 5 = Le monde moderne'],
       aliases: ['0.Première de couverture.png', '0.Première de couverture.png', '0.Premiere de couverture.png', 'Première de couverture.png', 'Première de couverture.png', 'Premere de couverture.png', 'Premiere de couverture.png']
     },
     {
       adventureNumber: 6,
       title: getOfficialStoryCardTitle(6, 'Lily chante'),
+      coverPath: 'assets/images/chapter-6-cover.png',
       folderNames: ['Chapitre 6 = Lily chante'],
       aliases: ['0.Première de couverture.png', '0.Première de couverture.png', '0.Premiere de couverture.png', 'Première de couverture.png', 'Première de couverture.png', 'Premere de couverture.png', 'Lily et ses chansons préférées.png', 'Lily et ses chansons préférées.png', 'Lily et ses chansons preferees.png']
     },
     {
       adventureNumber: 7,
       title: getOfficialStoryCardTitle(7, 'Le leaker'),
+      coverPath: 'assets/images/chapter-7-cover.png',
       folderNames: ['Chapitre 7 = Le leaker', 'Le leaker', 'Leaker'],
       aliases: ['0.Première de couverture.png', '0.Première de couverture.png', '0.Premiere de couverture.png', 'Première de couverture.png', 'Première de couverture.png', 'Premere de couverture.png', 'Premiere de couverture.png']
     }
@@ -3810,13 +4010,15 @@ async function discoverChronicleCovers() {
     const displayIndex = discovered.length;
     if (displayIndex > maxAdventures + submittedManuscripts.length) break;
 
-    let resolvedFront = '';
-    for (const folderName of chapter.folderNames) {
-      resolvedFront = await findExistingAsset(
-        `${CHRONICLE_COVER_BASE_PATH}/${folderName}`,
-        chapter.aliases
-      );
-      if (resolvedFront) break;
+    let resolvedFront = chapter.coverPath && await imageExists(chapter.coverPath) ? chapter.coverPath : '';
+    if (!resolvedFront) {
+      for (const folderName of chapter.folderNames) {
+        resolvedFront = await findExistingAsset(
+          `${CHRONICLE_COVER_BASE_PATH}/${folderName}`,
+          chapter.aliases
+        );
+        if (resolvedFront) break;
+      }
     }
 
     discovered.push({
@@ -4407,6 +4609,8 @@ function setupStorySubmissionForm() {
   const successMessage = document.getElementById('story-submission-success');
   const errorMessage = document.getElementById('story-submission-error');
   const authorField = document.getElementById('story-author-field');
+  const authorRoleField = document.getElementById('story-author-role-field');
+  const authorRoleLabel = document.getElementById('story-author-role-label');
   const openAnonymousStoryPopup = setupAnonymousStoryPopup();
 
   if (form?.dataset.storySubmissionBound === 'true') {
@@ -4450,6 +4654,9 @@ function setupStorySubmissionForm() {
     authorField.readOnly = true;
     authorField.disabled = false;
     authorField.setAttribute('aria-label', `Nom de l’auteur : ${resolvedUsername}`);
+    const authorTitle = normalizeManuscriptAuthorRole(getStoredAdminSession()?.authorTitle);
+    if (authorRoleField) authorRoleField.value = authorTitle;
+    if (authorRoleLabel) authorRoleLabel.textContent = authorTitle === 'autrice' ? 'Autrice' : 'Auteur';
   };
 
   const ensureLoggedInForStorySubmission = () => {
@@ -4572,43 +4779,15 @@ function setupStorySubmissionForm() {
       return;
     }
 
-    if (!firstCoverFiles.length) {
-      showSubmissionError('Il manque la première de couverture. Ajoute bien une image nommée 0....');
-      return;
-    }
-
-    if (!storyFiles.length) {
-      showSubmissionError('L’histoire doit contenir au moins une planche, plus la première de couverture.');
+    if (!firstCoverFiles.length && !storyFiles.length) {
+      showSubmissionError('Ajoute au moins un fichier à ta contribution. Son nom et sa numérotation sont libres.');
       return;
     }
 
     try {
-      const fileList = sortStoryFiles([...storyFiles]);
-      const imageFiles = fileList.filter((file) => file.type.startsWith('image/') || /\.(png|jpe?g|webp|gif|svg)$/i.test(file.name));
-
-      const hasCover = firstCoverFiles.length > 0 || imageFiles.some((file) => {
-        const normalized = normalizeStoryPageName(file.name || '');
-        return normalized.startsWith('0 ') || normalized.startsWith('0.') || normalized.includes('premiere de couverture');
-      });
-
-      const hasFinalCover = imageFiles.some((file) => {
-        const normalized = normalizeStoryPageName(file.name || '');
-        return normalized.startsWith('4 ') || normalized.startsWith('4.') || normalized.includes('quatrieme de couverture') || normalized.includes('quatreieme de couverture');
-      });
-
-      if (!hasCover || !hasFinalCover) {
-        const coverMessage = !hasCover && !hasFinalCover
-          ? 'La première de couverture et la quatrième de couverture sont obligatoires. Vérifie les fichiers 0... et 4....'
-          : !hasCover
-            ? 'La première de couverture est absente. Vérifie le fichier commençant par 0.'
-            : 'La quatrième de couverture est absente. Vérifie le fichier commençant par 4.';
-        showSubmissionError(coverMessage + ' L’histoire doit être complète avant publication.');
-        return;
-      }
-
       const allSelectedFiles = Array.isArray(activeStoryUploadFiles)
-        ? [...activeStoryUploadFiles]
-        : [...storyFiles];
+        ? [...firstCoverFiles, ...activeStoryUploadFiles]
+        : [...firstCoverFiles, ...storyFiles];
 
       const pageEntries = await Promise.all(
         allSelectedFiles.map(async (file) => ({
@@ -4622,15 +4801,18 @@ function setupStorySubmissionForm() {
         return firstIndex === index;
       });
 
-      const firstCoverFile = firstCoverFiles[0] || uniquePageEntries.find((entry) => isStoryOpeningCoverName(entry.name)) || null;
+      const firstImageEntry = uniquePageEntries.find((entry) => /\.(png|jpe?g|webp|gif|svg)$/i.test(entry.name || '')) || null;
+      const firstCoverFile = firstCoverFiles[0] || uniquePageEntries.find((entry) => isStoryOpeningCoverName(entry.name)) || firstImageEntry;
       const lastCoverFile = [...uniquePageEntries].reverse().find((entry) => isStoryEndingCoverName(entry.name)) || null;
 
       const orderedPageFiles = [...uniquePageEntries].sort((a, b) => {
         const aInfo = getStoryPageSortInfo(a.name || '');
         const bInfo = getStoryPageSortInfo(b.name || '');
         if (aInfo.isCover !== bInfo.isCover) return aInfo.isCover ? -1 : 1;
-        if (aInfo.number !== bInfo.number) return aInfo.number - bInfo.number;
-        return aInfo.label.localeCompare(bInfo.label) || String(a.name || '').localeCompare(String(b.name || ''));
+        const aHasNumber = aInfo.number !== Number.MAX_SAFE_INTEGER;
+        const bHasNumber = bInfo.number !== Number.MAX_SAFE_INTEGER;
+        if (aHasNumber && bHasNumber && aInfo.number !== bInfo.number) return aInfo.number - bInfo.number;
+        return uniquePageEntries.indexOf(a) - uniquePageEntries.indexOf(b);
       });
 
       const firstCoverPreview = firstCoverFile ? firstCoverFile.dataUrl || await readFileAsDataUrl(firstCoverFile) : '';
@@ -4693,7 +4875,10 @@ function setupStorySubmissionForm() {
       }, 1200);
     } catch (error) {
       console.error('Story submission failed', error);
-      showSubmissionError('Oups il y a eu un problème, je rectifie ça de suite');
+      const storageIsFull = error?.name === 'QuotaExceededError' || /quota|storage/i.test(String(error?.message || ''));
+      showSubmissionError(storageIsFull
+        ? 'Les fichiers dépassent encore la capacité du navigateur. Réduisez le poids des vidéos, PDF ou archives, puis réessayez. Les grandes images sont maintenant optimisées automatiquement.'
+        : `Impossible d’enregistrer cette contribution${error?.message ? ` : ${error.message}` : '.'}`);
     }
   });
 }

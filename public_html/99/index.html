@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="99% est un programme vivant pour partager des idées, organiser les priorités et faire évoluer une application avec sa communauté.">
+    <title>99% - Programme vivant</title>
+    <link rel="icon" href="logo-99-forum.png" type="image/png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="stylesheet" href="styles.css?v=20260815-forum-deeplink-v23">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-identity">
+            <a class="shared-user" href="profile.html" data-shared-user aria-label="Se connecter sur Bouddha &amp; Co">
+                <span class="shared-user-avatar" data-shared-user-avatar aria-hidden="true">?</span>
+                <span class="shared-user-name" data-shared-user-name>Se connecter</span>
+            </a>
+            <a class="brand" href="index.html" aria-label="Accueil 99%">
+                <span class="brand-mark"><img src="logo-99-forum.png" alt="" width="1254" height="1254"></span>
+            </a>
+        </div>
+        <nav class="nav-links" aria-label="Navigation principale">
+            <a class="bouddha-home-link" href="/"><img src="/assets/images/logo du site.png" alt="" width="144" height="144"><span>Retour à l’accueil</span></a>
+            <a href="programme.html">Programme</a>
+            <a href="forum.html">Forum</a>
+            <a href="chat.html">Chat</a>
+            <a href="profile.html">Profil</a>
+            <a href="#soutien">Soutien</a>
+            <a href="support.html">Support</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Application Apple multi-plateforme</p>
+                <h1>99%</h1>
+                <p class="lead">Un espace pour transformer les idées en priorités, conversations et évolutions concrètes.</p>
+                <div class="hero-actions">
+                    <a class="button primary" href="programme.html">Voir le programme</a>
+                    <a class="button secondary" href="forum.html">Explorer le forum</a>
+                </div>
+            </div>
+
+            <div class="app-preview" aria-label="Aperçu visuel de l'application 99%">
+                <div class="preview-topbar">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <strong>99%</strong>
+                </div>
+                <a class="preview-card wide preview-forum-link" href="forum.html" data-home-latest-forum>
+                    <p>Forum</p>
+                    <strong data-home-latest-forum-title>Idées pour améliorer le site ?</strong>
+                    <span data-home-latest-forum-action>Ouvrir la conversation et répondre</span>
+                </a>
+                <div class="preview-grid">
+                    <div class="preview-card">
+                        <p>Programme</p>
+                        <strong>Priorités</strong>
+                    </div>
+                    <div class="preview-card">
+                        <p>Profil</p>
+                        <strong>Identité</strong>
+                    </div>
+                </div>
+                <div class="preview-card accent">
+                    <p>Soutien</p>
+                    <strong>Soutenir le développement</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="programme">
+            <div class="section-heading">
+                <p class="eyebrow">Construire ensemble</p>
+                <h2>Un programme qui évolue avec les idées.</h2>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <span class="icon">✦</span>
+                    <h3>Créatif</h3>
+                    <p>Faire émerger les concepts, les contenus et les écrans qui donnent une identité claire au projet.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="icon">◎</span>
+                    <h3>Stratégique</h3>
+                    <p>Classer les priorités selon leur impact réel pour la communauté et les prochaines versions.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="icon">↯</span>
+                    <h3>Efficace</h3>
+                    <p>Transformer les discussions en tâches vérifiables, propres et prêtes à publier.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="soutien">
+            <div class="section-heading">
+                <p class="eyebrow">Soutien libre</p>
+                <h2>Envoyer à Bouddha.</h2>
+            </div>
+            <div class="donation-panel-99">
+                <div>
+                    <h3>Soutenir Bouddha &amp; Co</h3>
+                    <p>Carte bancaire ou virement sécurisé par Stripe. Le montant et la fréquence restent entièrement libres.</p>
+                </div>
+                <button class="button primary" type="button" data-open-donation>Envoyer à Bouddha</button>
+            </div>
+            <p class="donation-return-status" data-donation-return-status role="status" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span>© 2026 99%</span>
+        <div>
+            <a href="privacy.html">Confidentialité</a>
+            <a href="support.html">Support</a>
+        </div>
+    </footer>
+
+    <dialog class="donation-dialog-99" data-donation-dialog aria-labelledby="donation-99-title">
+        <form class="donation-form-99" data-donation-form novalidate>
+            <div class="donation-dialog-heading">
+                <div>
+                    <p class="eyebrow">Soutien sécurisé</p>
+                    <h2 id="donation-99-title">Envoyer à Bouddha</h2>
+                </div>
+                <button class="shared-login-close" type="button" data-close-donation aria-label="Fermer">&times;</button>
+            </div>
+
+            <div class="donation-amount-grid-99">
+                <label>
+                    <span>Montant</span>
+                    <input name="amount" type="number" min="1" max="100000" step="0.01" inputmode="decimal" placeholder="25" required>
+                </label>
+                <label>
+                    <span>Devise</span>
+                    <select name="currency">
+                        <option value="eur" selected>EUR – Euro</option>
+                        <option value="usd">USD – Dollar américain</option>
+                        <option value="gbp">GBP – Livre sterling</option>
+                    </select>
+                </label>
+            </div>
+
+            <label>
+                <span>Adresse e-mail <small>facultative pour la carte</small></span>
+                <input name="email" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.fr">
+            </label>
+
+            <fieldset>
+                <legend>Fréquence du don</legend>
+                <div class="donation-options-99">
+                    <label><input type="radio" name="frequency" value="one_time" checked><span><strong>Ponctuel</strong><small>Un seul don</small></span></label>
+                    <label><input type="radio" name="frequency" value="weekly"><span><strong>Hebdomadaire</strong><small>Chaque semaine</small></span></label>
+                    <label><input type="radio" name="frequency" value="monthly"><span><strong>Mensuel</strong><small>Chaque mois</small></span></label>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Mode de paiement</legend>
+                <div class="donation-options-99 donation-methods-99">
+                    <label><input type="radio" name="paymentMethod" value="card" checked><span><strong>Carte bancaire</strong><small>Paiement immédiat via Stripe</small></span></label>
+                    <label data-bank-transfer-option><input type="radio" name="paymentMethod" value="bank_transfer"><span><strong>Virement bancaire</strong><small>Instructions fournies par Stripe</small></span></label>
+                </div>
+            </fieldset>
+
+            <label class="recurring-consent-99" data-recurring-consent hidden>
+                <input name="recurringConsent" type="checkbox" value="true">
+                <span>Je confirme ce don récurrent.</span>
+            </label>
+
+            <p class="donation-security-99">Le paiement est traité sur une page Stripe sécurisée. Aucune donnée bancaire n’est enregistrée par 99% ou Bouddha &amp; Co.</p>
+            <button class="button primary" type="submit" data-donation-submit>Continuer vers Stripe</button>
+            <p class="donation-status-99" data-donation-status role="status" aria-live="polite" hidden></p>
+        </form>
+    </dialog>
+
+    <script src="script.js?v=20260815-forum-deeplink-v23"></script>
+</body>
+</html>
